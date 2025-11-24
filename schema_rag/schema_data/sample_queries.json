@@ -160,7 +160,7 @@
   },
   "common_columns": {
     "people": ["playerid", "namefirst", "namelast", "birthyear", "debut", "finalgame"],
-    "batting": ["playerid", "yearid", "teamid", "g", "ab", "r", "h", "2b", "3b", "hr", "rbi", "sb", "cs", "bb", "so", "ibb", "hbp", "sh", "sf", "gidp"],
+    "batting": ["playerid", "yearid", "teamid", "g", "ab", "r", "h", "2B", "3B", "hr", "rbi", "sb", "cs", "bb", "so", "ibb", "hbp", "sh", "sf", "gidp"],
     "pitching": ["playerid", "yearid", "teamid", "w", "l", "g", "gs", "cg", "sho", "sv", "ipouts", "h", "er", "hr", "bb", "so", "baopp", "era", "ibb", "wp", "hbp", "bk", "bfp", "gf", "r"],
     "teams": ["yearid", "teamid", "name", "w", "l", "rank", "g"],
     "salaries": ["yearid", "teamid", "lgid", "playerid", "salary"],
