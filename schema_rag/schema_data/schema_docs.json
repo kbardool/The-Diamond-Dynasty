@@ -1,0 +1,2775 @@
+{
+  "generated_at": "2025-11-23T19:24:21.360941",
+  "database": "baseball",
+  "tables": {
+    "people": {
+      "name": "people",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "playerid",
+          "type": "text",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "birthyear",
+          "type": "integer",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "birthmonth",
+          "type": "integer",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "birthday",
+          "type": "integer",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "birthcity",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "birthcountry",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "birthstate",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "deathyear",
+          "type": "integer",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "deathmonth",
+          "type": "integer",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 10
+        },
+        {
+          "name": "deathday",
+          "type": "integer",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 11
+        },
+        {
+          "name": "deathcountry",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 12
+        },
+        {
+          "name": "deathstate",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 13
+        },
+        {
+          "name": "deathcity",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 14
+        },
+        {
+          "name": "namefirst",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 15
+        },
+        {
+          "name": "namelast",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 16
+        },
+        {
+          "name": "namegiven",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 17
+        },
+        {
+          "name": "weight",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 18
+        },
+        {
+          "name": "height",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 19
+        },
+        {
+          "name": "bats",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 20
+        },
+        {
+          "name": "throws",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 21
+        },
+        {
+          "name": "debut",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 22
+        },
+        {
+          "name": "bbrefid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 23
+        },
+        {
+          "name": "finalgame",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 24
+        },
+        {
+          "name": "retroid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 25
+        }
+      ],
+      "primary_keys": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_16530_cx_people_playerid",
+          "columns": [
+            "playerid"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16530_ix_people_bbrefid",
+          "columns": [
+            "bbrefid"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16530_ix_people_retroid",
+          "columns": [
+            "retroid"
+          ],
+          "unique": false
+        }
+      ],
+      "row_count": 24023,
+      "sample_data": [
+        {
+          "id": "1",
+          "playerid": "aardsda01",
+          "birthyear": "1981",
+          "birthmonth": "12",
+          "birthday": "27",
+          "birthcity": "Denver",
+          "birthcountry": "USA",
+          "birthstate": "CO",
+          "deathyear": null,
+          "deathmonth": null,
+          "deathday": null,
+          "deathcountry": null,
+          "deathstate": null,
+          "deathcity": null,
+          "namefirst": "David",
+          "namelast": "Aardsma",
+          "namegiven": "David Allan",
+          "weight": "215",
+          "height": "75",
+          "bats": "R",
+          "throws": "R",
+          "debut": "2004-04-06",
+          "bbrefid": "aardsda01",
+          "finalgame": "2015-08-23",
+          "retroid": "aardd001"
+        },
+        {
+          "id": "2",
+          "playerid": "aaronha01",
+          "birthyear": "1934",
+          "birthmonth": "2",
+          "birthday": "5",
+          "birthcity": "Mobile",
+          "birthcountry": "USA",
+          "birthstate": "AL",
+          "deathyear": "2021",
+          "deathmonth": "1",
+          "deathday": "22",
+          "deathcountry": "USA",
+          "deathstate": "GA",
+          "deathcity": "Atlanta",
+          "namefirst": "Hank",
+          "namelast": "Aaron",
+          "namegiven": "Henry Louis",
+          "weight": "180",
+          "height": "72",
+          "bats": "R",
+          "throws": "R",
+          "debut": "1954-04-13",
+          "bbrefid": "aaronha01",
+          "finalgame": "1976-10-03",
+          "retroid": "aaroh101"
+        }
+      ]
+    },
+    "batting": {
+      "name": "batting",
+      "columns": [
+        {
+          "name": "playerid",
+          "type": "text",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "yearid",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "stint",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "teamid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "lgid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "g",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "g_batting",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "ab",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "r",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "h",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 10
+        },
+        {
+          "name": "2B",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 11
+        },
+        {
+          "name": "3B",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 12
+        },
+        {
+          "name": "hr",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 13
+        },
+        {
+          "name": "rbi",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 14
+        },
+        {
+          "name": "sb",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 15
+        },
+        {
+          "name": "cs",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 16
+        },
+        {
+          "name": "bb",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 17
+        },
+        {
+          "name": "so",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 18
+        },
+        {
+          "name": "ibb",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 19
+        },
+        {
+          "name": "hbp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 20
+        },
+        {
+          "name": "sh",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 21
+        },
+        {
+          "name": "sf",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 22
+        },
+        {
+          "name": "gidp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 23
+        },
+        {
+          "name": "g_old",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 24
+        }
+      ],
+      "primary_keys": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_16437_cx_batting_player_year_stint",
+          "columns": [
+            "playerid",
+            "yearid",
+            "stint"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16437_ix_batting_team_year",
+          "columns": [
+            "playerid",
+            "yearid",
+            "teamid",
+            "g",
+            "ab",
+            "r",
+            "h",
+            "hr",
+            "rbi",
+            "bb",
+            "so"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16437_ix_batting_year_team",
+          "columns": [
+            "playerid",
+            "yearid",
+            "teamid",
+            "g",
+            "ab",
+            "r",
+            "h",
+            "hr",
+            "rbi",
+            "bb",
+            "so"
+          ],
+          "unique": false
+        }
+      ],
+      "row_count": 126907,
+      "sample_data": [
+        {
+          "playerid": "aardsda01",
+          "yearid": "2004",
+          "stint": "1",
+          "teamid": "SFN",
+          "lgid": "NL",
+          "g": "11",
+          "g_batting": null,
+          "ab": "0",
+          "r": "0",
+          "h": "0",
+          "2B": "0",
+          "3B": "0",
+          "hr": "0",
+          "rbi": "0",
+          "sb": "0",
+          "cs": "0",
+          "bb": "0",
+          "so": "0",
+          "ibb": "0",
+          "hbp": "0",
+          "sh": "0",
+          "sf": "0",
+          "gidp": "0",
+          "g_old": null
+        },
+        {
+          "playerid": "aardsda01",
+          "yearid": "2006",
+          "stint": "1",
+          "teamid": "CHN",
+          "lgid": "NL",
+          "g": "45",
+          "g_batting": null,
+          "ab": "2",
+          "r": "0",
+          "h": "0",
+          "2B": "0",
+          "3B": "0",
+          "hr": "0",
+          "rbi": "0",
+          "sb": "0",
+          "cs": "0",
+          "bb": "0",
+          "so": "0",
+          "ibb": "0",
+          "hbp": "0",
+          "sh": "1",
+          "sf": "0",
+          "gidp": "0",
+          "g_old": null
+        }
+      ]
+    },
+    "pitching": {
+      "name": "pitching",
+      "columns": [
+        {
+          "name": "playerid",
+          "type": "text",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "yearid",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "stint",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "teamid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "lgid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "w",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "l",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "g",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "gs",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "cg",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 10
+        },
+        {
+          "name": "sho",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 11
+        },
+        {
+          "name": "sv",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 12
+        },
+        {
+          "name": "ipouts",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 13
+        },
+        {
+          "name": "h",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 14
+        },
+        {
+          "name": "er",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 15
+        },
+        {
+          "name": "hr",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 16
+        },
+        {
+          "name": "bb",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 17
+        },
+        {
+          "name": "so",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 18
+        },
+        {
+          "name": "baopp",
+          "type": "double precision",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 19
+        },
+        {
+          "name": "era",
+          "type": "double precision",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 20
+        },
+        {
+          "name": "ibb",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 21
+        },
+        {
+          "name": "wp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 22
+        },
+        {
+          "name": "hbp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 23
+        },
+        {
+          "name": "bk",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 24
+        },
+        {
+          "name": "bfp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 25
+        },
+        {
+          "name": "gf",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 26
+        },
+        {
+          "name": "r",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 27
+        },
+        {
+          "name": "sh",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 28
+        },
+        {
+          "name": "sf",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 29
+        },
+        {
+          "name": "gidp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 30
+        }
+      ],
+      "primary_keys": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_16537_cx_pitching_player_year_stint",
+          "columns": [
+            "playerid",
+            "yearid",
+            "stint"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16537_ix_pitching_team_year",
+          "columns": [
+            "playerid",
+            "yearid",
+            "teamid",
+            "g",
+            "gs",
+            "sv",
+            "ipouts",
+            "h",
+            "er",
+            "hr",
+            "bb",
+            "so",
+            "era"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16537_ix_pitching_year_team",
+          "columns": [
+            "playerid",
+            "yearid",
+            "teamid",
+            "g",
+            "gs",
+            "sv",
+            "ipouts",
+            "h",
+            "er",
+            "hr",
+            "bb",
+            "so",
+            "era"
+          ],
+          "unique": false
+        }
+      ],
+      "row_count": 56615,
+      "sample_data": [
+        {
+          "playerid": "aardsda01",
+          "yearid": "2004",
+          "stint": "1",
+          "teamid": "SFN",
+          "lgid": "NL",
+          "w": "1",
+          "l": "0",
+          "g": "11",
+          "gs": "0",
+          "cg": "0",
+          "sho": "0",
+          "sv": "0",
+          "ipouts": "32",
+          "h": "20",
+          "er": "8",
+          "hr": "1",
+          "bb": "10",
+          "so": "5",
+          "baopp": "0.417",
+          "era": "6.75",
+          "ibb": "0",
+          "wp": "0",
+          "hbp": "2",
+          "bk": "0",
+          "bfp": "61",
+          "gf": "5",
+          "r": "8",
+          "sh": "0",
+          "sf": "1",
+          "gidp": "1"
+        },
+        {
+          "playerid": "aardsda01",
+          "yearid": "2006",
+          "stint": "1",
+          "teamid": "CHN",
+          "lgid": "NL",
+          "w": "3",
+          "l": "0",
+          "g": "45",
+          "gs": "0",
+          "cg": "0",
+          "sho": "0",
+          "sv": "0",
+          "ipouts": "159",
+          "h": "41",
+          "er": "24",
+          "hr": "9",
+          "bb": "28",
+          "so": "49",
+          "baopp": "0.214",
+          "era": "4.08",
+          "ibb": "0",
+          "wp": "1",
+          "hbp": "1",
+          "bk": "0",
+          "bfp": "225",
+          "gf": "9",
+          "r": "25",
+          "sh": "1",
+          "sf": "3",
+          "gidp": "2"
+        }
+      ]
+    },
+    "fielding": {
+      "name": "fielding",
+      "columns": [
+        {
+          "name": "playerid",
+          "type": "text",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "yearid",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "stint",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "teamid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "lgid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "pos",
+          "type": "text",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "g",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "gs",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "innouts",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "po",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 10
+        },
+        {
+          "name": "a",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 11
+        },
+        {
+          "name": "e",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 12
+        },
+        {
+          "name": "dp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 13
+        },
+        {
+          "name": "pb",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 14
+        },
+        {
+          "name": "wp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 15
+        },
+        {
+          "name": "sb",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 16
+        },
+        {
+          "name": "cs",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 17
+        },
+        {
+          "name": "zr",
+          "type": "double precision",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 18
+        }
+      ],
+      "primary_keys": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_16459_cx_fielding_player_year_stint_pos",
+          "columns": [
+            "playerid",
+            "yearid",
+            "stint",
+            "pos"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16459_ix_fielding_team_year",
+          "columns": [
+            "playerid",
+            "yearid",
+            "teamid",
+            "pos",
+            "g",
+            "gs",
+            "innouts",
+            "po",
+            "a",
+            "e",
+            "dp",
+            "zr"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16459_ix_fielding_year_pos",
+          "columns": [
+            "playerid",
+            "yearid",
+            "teamid",
+            "pos",
+            "g",
+            "gs",
+            "po",
+            "a",
+            "e"
+          ],
+          "unique": false
+        }
+      ],
+      "row_count": 172088,
+      "sample_data": [
+        {
+          "playerid": "aardsda01",
+          "yearid": "2004",
+          "stint": "1",
+          "teamid": "SFN",
+          "lgid": "NL",
+          "pos": "P",
+          "g": "11",
+          "gs": "0",
+          "innouts": "32",
+          "po": "0",
+          "a": "0",
+          "e": "0",
+          "dp": "0",
+          "pb": null,
+          "wp": null,
+          "sb": null,
+          "cs": null,
+          "zr": null
+        },
+        {
+          "playerid": "aardsda01",
+          "yearid": "2006",
+          "stint": "1",
+          "teamid": "CHN",
+          "lgid": "NL",
+          "pos": "P",
+          "g": "45",
+          "gs": "0",
+          "innouts": "159",
+          "po": "1",
+          "a": "5",
+          "e": "0",
+          "dp": "1",
+          "pb": null,
+          "wp": null,
+          "sb": null,
+          "cs": null,
+          "zr": null
+        }
+      ]
+    },
+    "teams": {
+      "name": "teams",
+      "columns": [
+        {
+          "name": "yearid",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "lgid",
+          "type": "text",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "teamid",
+          "type": "text",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "franchid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "divid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "rank",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "g",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "ghome",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "w",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "l",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 10
+        },
+        {
+          "name": "divwin",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 11
+        },
+        {
+          "name": "wcwin",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 12
+        },
+        {
+          "name": "lgwin",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 13
+        },
+        {
+          "name": "wswin",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 14
+        },
+        {
+          "name": "r",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 15
+        },
+        {
+          "name": "ab",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 16
+        },
+        {
+          "name": "h",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 17
+        },
+        {
+          "name": "2B",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 18
+        },
+        {
+          "name": "3B",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 19
+        },
+        {
+          "name": "hr",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 20
+        },
+        {
+          "name": "bb",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 21
+        },
+        {
+          "name": "so",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 22
+        },
+        {
+          "name": "sb",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 23
+        },
+        {
+          "name": "cs",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 24
+        },
+        {
+          "name": "hbp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 25
+        },
+        {
+          "name": "sf",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 26
+        },
+        {
+          "name": "ra",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 27
+        },
+        {
+          "name": "er",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 28
+        },
+        {
+          "name": "era",
+          "type": "double precision",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 29
+        },
+        {
+          "name": "cg",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 30
+        },
+        {
+          "name": "sho",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 31
+        },
+        {
+          "name": "sv",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 32
+        },
+        {
+          "name": "ipouts",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 33
+        },
+        {
+          "name": "ha",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 34
+        },
+        {
+          "name": "hra",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 35
+        },
+        {
+          "name": "bba",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 36
+        },
+        {
+          "name": "soa",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 37
+        },
+        {
+          "name": "e",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 38
+        },
+        {
+          "name": "dp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 39
+        },
+        {
+          "name": "fp",
+          "type": "double precision",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 40
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 41
+        },
+        {
+          "name": "park",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 42
+        },
+        {
+          "name": "attendance",
+          "type": "integer",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 43
+        },
+        {
+          "name": "bpf",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 44
+        },
+        {
+          "name": "ppf",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 45
+        },
+        {
+          "name": "teamidbr",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 46
+        },
+        {
+          "name": "teamidlahman45",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 47
+        },
+        {
+          "name": "teamidretro",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 48
+        }
+      ],
+      "primary_keys": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_16575_cx_teams_year_team",
+          "columns": [
+            "yearid",
+            "teamid"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16575_ix_teams_lg_year",
+          "columns": [
+            "yearid",
+            "lgid",
+            "teamid",
+            "w",
+            "l",
+            "r",
+            "hr",
+            "bb",
+            "so",
+            "ra",
+            "era",
+            "attendance"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16575_ix_teams_team",
+          "columns": [
+            "yearid",
+            "lgid",
+            "teamid",
+            "w",
+            "l",
+            "name"
+          ],
+          "unique": false
+        }
+      ],
+      "row_count": 3584,
+      "sample_data": [
+        {
+          "yearid": "1871",
+          "lgid": "NA",
+          "teamid": "BS1",
+          "franchid": "BNA",
+          "divid": null,
+          "rank": "3",
+          "g": "31",
+          "ghome": null,
+          "w": "20",
+          "l": "10",
+          "divwin": null,
+          "wcwin": null,
+          "lgwin": "N",
+          "wswin": null,
+          "r": "401",
+          "ab": "1372",
+          "h": "426",
+          "2B": "70",
+          "3B": "37",
+          "hr": "3",
+          "bb": "60",
+          "so": "19",
+          "sb": "73",
+          "cs": "16",
+          "hbp": null,
+          "sf": null,
+          "ra": "303",
+          "er": "109",
+          "era": "3.55",
+          "cg": "22",
+          "sho": "1",
+          "sv": "3",
+          "ipouts": "828",
+          "ha": "367",
+          "hra": "2",
+          "bba": "42",
+          "soa": "23",
+          "e": "243",
+          "dp": "24",
+          "fp": "0.834",
+          "name": "Boston Red Stockings",
+          "park": "South End Grounds I",
+          "attendance": null,
+          "bpf": "103",
+          "ppf": "98",
+          "teamidbr": "BOS",
+          "teamidlahman45": "BS1",
+          "teamidretro": "BS1"
+        },
+        {
+          "yearid": "1871",
+          "lgid": "NA",
+          "teamid": "CH1",
+          "franchid": "CNA",
+          "divid": null,
+          "rank": "2",
+          "g": "28",
+          "ghome": null,
+          "w": "19",
+          "l": "9",
+          "divwin": null,
+          "wcwin": null,
+          "lgwin": "N",
+          "wswin": null,
+          "r": "302",
+          "ab": "1196",
+          "h": "323",
+          "2B": "52",
+          "3B": "21",
+          "hr": "10",
+          "bb": "60",
+          "so": "22",
+          "sb": "69",
+          "cs": "21",
+          "hbp": null,
+          "sf": null,
+          "ra": "241",
+          "er": "77",
+          "era": "2.76",
+          "cg": "25",
+          "sho": "0",
+          "sv": "1",
+          "ipouts": "753",
+          "ha": "308",
+          "hra": "6",
+          "bba": "28",
+          "soa": "22",
+          "e": "229",
+          "dp": "16",
+          "fp": "0.829",
+          "name": "Chicago White Stockings",
+          "park": "Union Base-Ball Grounds",
+          "attendance": null,
+          "bpf": "104",
+          "ppf": "102",
+          "teamidbr": "CHI",
+          "teamidlahman45": "CH1",
+          "teamidretro": "CH1"
+        }
+      ]
+    },
+    "salaries": {
+      "name": "salaries",
+      "columns": [
+        {
+          "name": "yearid",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "teamid",
+          "type": "text",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "lgid",
+          "type": "text",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "playerid",
+          "type": "text",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "salary",
+          "type": "bigint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        }
+      ],
+      "primary_keys": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_16553_cx_salaries_player_year_team",
+          "columns": [
+            "yearid",
+            "teamid",
+            "playerid"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16553_ix_salaries_team_year",
+          "columns": [
+            "yearid",
+            "teamid",
+            "playerid",
+            "salary"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16553_ix_salaries_year",
+          "columns": [
+            "yearid",
+            "teamid",
+            "playerid",
+            "salary"
+          ],
+          "unique": false
+        }
+      ],
+      "row_count": 26428,
+      "sample_data": [
+        {
+          "yearid": "2004",
+          "teamid": "SFN",
+          "lgid": "NL",
+          "playerid": "aardsda01",
+          "salary": "300000"
+        },
+        {
+          "yearid": "2007",
+          "teamid": "CHA",
+          "lgid": "AL",
+          "playerid": "aardsda01",
+          "salary": "387500"
+        }
+      ]
+    },
+    "awardsplayers": {
+      "name": "awardsplayers",
+      "columns": [
+        {
+          "name": "playerid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "awardid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "yearid",
+          "type": "integer",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "lgid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "tie",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "notes",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 6
+        }
+      ],
+      "primary_keys": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_16414_cx_awardsplayers_player_award_year",
+          "columns": [
+            "playerid",
+            "awardid",
+            "yearid"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16414_ix_awardsplayers_award_year",
+          "columns": [
+            "playerid",
+            "awardid",
+            "yearid",
+            "lgid"
+          ],
+          "unique": false
+        }
+      ],
+      "row_count": 12462,
+      "sample_data": [
+        {
+          "playerid": "aaronha01",
+          "awardid": "Gold Glove",
+          "yearid": "1958",
+          "lgid": "NL",
+          "tie": null,
+          "notes": "RF"
+        },
+        {
+          "playerid": "aaronha01",
+          "awardid": "Gold Glove",
+          "yearid": "1959",
+          "lgid": "NL",
+          "tie": null,
+          "notes": "RF"
+        }
+      ]
+    },
+    "allstarfull": {
+      "name": "allstarfull",
+      "columns": [
+        {
+          "name": "playerid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "yearid",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "gamenum",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "gameid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "teamid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "lgid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "gp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "startingpos",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 8
+        }
+      ],
+      "primary_keys": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_16392_cx_allstarfull_player_year_game",
+          "columns": [
+            "playerid",
+            "yearid",
+            "gameid"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16392_ix_allstarfull_year_game",
+          "columns": [
+            "playerid",
+            "yearid",
+            "gameid",
+            "teamid",
+            "lgid",
+            "gp",
+            "startingpos"
+          ],
+          "unique": false
+        }
+      ],
+      "row_count": 6344,
+      "sample_data": [
+        {
+          "playerid": "aaronha01",
+          "yearid": "1955",
+          "gamenum": "0",
+          "gameid": "NLS195507120",
+          "teamid": "ML1",
+          "lgid": "NL",
+          "gp": "1",
+          "startingpos": null
+        },
+        {
+          "playerid": "aaronha01",
+          "yearid": "1956",
+          "gamenum": "0",
+          "gameid": "ALS195607100",
+          "teamid": "ML1",
+          "lgid": "NL",
+          "gp": "1",
+          "startingpos": null
+        }
+      ]
+    },
+    "seriespost": {
+      "name": "seriespost",
+      "columns": [
+        {
+          "name": "yearid",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "round",
+          "type": "text",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "teamidwinner",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "lgidwinner",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "teamidloser",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "lgidloser",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "wins",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "losses",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "ties",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 9
+        }
+      ],
+      "primary_keys": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_16568_cx_seriespost_year_round",
+          "columns": [
+            "yearid",
+            "round"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16568_ix_seriespost_loser",
+          "columns": [
+            "yearid",
+            "teamidloser",
+            "lgidloser",
+            "wins",
+            "losses"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16568_ix_seriespost_winner",
+          "columns": [
+            "yearid",
+            "teamidwinner",
+            "lgidwinner",
+            "wins",
+            "losses"
+          ],
+          "unique": false
+        }
+      ],
+      "row_count": 429,
+      "sample_data": [
+        {
+          "yearid": "1884",
+          "round": "WS",
+          "teamidwinner": "PRO",
+          "lgidwinner": "NL",
+          "teamidloser": "NY4",
+          "lgidloser": "AA",
+          "wins": "3",
+          "losses": "0",
+          "ties": "0"
+        },
+        {
+          "yearid": "1885",
+          "round": "WS",
+          "teamidwinner": "CHN",
+          "lgidwinner": "NL",
+          "teamidloser": "SL4",
+          "lgidloser": "AA",
+          "wins": "3",
+          "losses": "3",
+          "ties": "1"
+        }
+      ]
+    },
+    "battingpost": {
+      "name": "battingpost",
+      "columns": [
+        {
+          "name": "yearid",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "round",
+          "type": "text",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "playerid",
+          "type": "text",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "teamid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "lgid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "g",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "ab",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "r",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "h",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "2B",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 10
+        },
+        {
+          "name": "3B",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 11
+        },
+        {
+          "name": "hr",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 12
+        },
+        {
+          "name": "rbi",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 13
+        },
+        {
+          "name": "sb",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 14
+        },
+        {
+          "name": "cs",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 15
+        },
+        {
+          "name": "bb",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 16
+        },
+        {
+          "name": "so",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 17
+        },
+        {
+          "name": "ibb",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 18
+        },
+        {
+          "name": "hbp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 19
+        },
+        {
+          "name": "sh",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 20
+        },
+        {
+          "name": "sf",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 21
+        },
+        {
+          "name": "gidp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 22
+        }
+      ],
+      "primary_keys": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_16445_cx_battingpost_year_round_player",
+          "columns": [
+            "yearid",
+            "round",
+            "playerid"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16445_ix_battingpost_team_year",
+          "columns": [
+            "yearid",
+            "playerid",
+            "teamid",
+            "g",
+            "ab",
+            "h",
+            "hr",
+            "rbi"
+          ],
+          "unique": false
+        }
+      ],
+      "row_count": 18171,
+      "sample_data": [
+        {
+          "yearid": "1884",
+          "round": "WS",
+          "playerid": "becanbu01",
+          "teamid": "NY4",
+          "lgid": "AA",
+          "g": "1",
+          "ab": "2",
+          "r": "0",
+          "h": "1",
+          "2B": "0",
+          "3B": "0",
+          "hr": "0",
+          "rbi": "0",
+          "sb": "0",
+          "cs": null,
+          "bb": "0",
+          "so": "0",
+          "ibb": "0",
+          "hbp": null,
+          "sh": null,
+          "sf": null,
+          "gidp": null
+        },
+        {
+          "yearid": "1884",
+          "round": "WS",
+          "playerid": "bradyst01",
+          "teamid": "NY4",
+          "lgid": "AA",
+          "g": "3",
+          "ab": "10",
+          "r": "1",
+          "h": "0",
+          "2B": "0",
+          "3B": "0",
+          "hr": "0",
+          "rbi": "0",
+          "sb": "0",
+          "cs": null,
+          "bb": "0",
+          "so": "1",
+          "ibb": "0",
+          "hbp": null,
+          "sh": null,
+          "sf": null,
+          "gidp": null
+        }
+      ]
+    },
+    "pitchingpost": {
+      "name": "pitchingpost",
+      "columns": [
+        {
+          "name": "playerid",
+          "type": "text",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 1
+        },
+        {
+          "name": "yearid",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 2
+        },
+        {
+          "name": "round",
+          "type": "text",
+          "max_length": null,
+          "nullable": false,
+          "default": null,
+          "position": 3
+        },
+        {
+          "name": "teamid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 4
+        },
+        {
+          "name": "lgid",
+          "type": "text",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 5
+        },
+        {
+          "name": "w",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 6
+        },
+        {
+          "name": "l",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 7
+        },
+        {
+          "name": "g",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 8
+        },
+        {
+          "name": "gs",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 9
+        },
+        {
+          "name": "cg",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 10
+        },
+        {
+          "name": "sho",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 11
+        },
+        {
+          "name": "sv",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 12
+        },
+        {
+          "name": "ipouts",
+          "type": "integer",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 13
+        },
+        {
+          "name": "h",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 14
+        },
+        {
+          "name": "er",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 15
+        },
+        {
+          "name": "hr",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 16
+        },
+        {
+          "name": "bb",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 17
+        },
+        {
+          "name": "so",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 18
+        },
+        {
+          "name": "baopp",
+          "type": "double precision",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 19
+        },
+        {
+          "name": "era",
+          "type": "double precision",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 20
+        },
+        {
+          "name": "ibb",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 21
+        },
+        {
+          "name": "wp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 22
+        },
+        {
+          "name": "hbp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 23
+        },
+        {
+          "name": "bk",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 24
+        },
+        {
+          "name": "bfp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 25
+        },
+        {
+          "name": "gf",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 26
+        },
+        {
+          "name": "r",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 27
+        },
+        {
+          "name": "sh",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 28
+        },
+        {
+          "name": "sf",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 29
+        },
+        {
+          "name": "gidp",
+          "type": "smallint",
+          "max_length": null,
+          "nullable": true,
+          "default": null,
+          "position": 30
+        }
+      ],
+      "primary_keys": [],
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "name": "idx_16545_cx_pitchingpost_year_round_player",
+          "columns": [
+            "playerid",
+            "yearid",
+            "round"
+          ],
+          "unique": false
+        },
+        {
+          "name": "idx_16545_ix_pitchingpost_team_year",
+          "columns": [
+            "playerid",
+            "yearid",
+            "teamid",
+            "g",
+            "gs",
+            "sv",
+            "ipouts",
+            "h",
+            "er",
+            "hr",
+            "bb",
+            "so"
+          ],
+          "unique": false
+        }
+      ],
+      "row_count": 7233,
+      "sample_data": [
+        {
+          "playerid": "becanbu01",
+          "yearid": "1884",
+          "round": "WS",
+          "teamid": "NY4",
+          "lgid": "AA",
+          "w": "0",
+          "l": "1",
+          "g": "1",
+          "gs": "1",
+          "cg": "1",
+          "sho": "0",
+          "sv": "0",
+          "ipouts": "18",
+          "h": "9",
+          "er": "7",
+          "hr": "0",
+          "bb": "2",
+          "so": "1",
+          "baopp": null,
+          "era": "10.5",
+          "ibb": null,
+          "wp": null,
+          "hbp": null,
+          "bk": null,
+          "bfp": null,
+          "gf": "0",
+          "r": "12",
+          "sh": null,
+          "sf": null,
+          "gidp": null
+        },
+        {
+          "playerid": "keefeti01",
+          "yearid": "1884",
+          "round": "WS",
+          "teamid": "NY4",
+          "lgid": "AA",
+          "w": "0",
+          "l": "2",
+          "g": "2",
+          "gs": "2",
+          "cg": "2",
+          "sho": "0",
+          "sv": "0",
+          "ipouts": "45",
+          "h": "10",
+          "er": "6",
+          "hr": "1",
+          "bb": "3",
+          "so": "12",
+          "baopp": null,
+          "era": "3.6",
+          "ibb": null,
+          "wp": null,
+          "hbp": null,
+          "bk": null,
+          "bfp": null,
+          "gf": "0",
+          "r": "9",
+          "sh": null,
+          "sf": null,
+          "gidp": null
+        }
+      ]
+    }
+  },
+  "relationships": []
+}

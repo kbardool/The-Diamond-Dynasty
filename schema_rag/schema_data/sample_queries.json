@@ -1,0 +1,181 @@
+{
+  "description": "Sample SQL queries for the Lahman Baseball Database - Phase 2",
+  "queries": [
+    {
+      "category": "player_lookup",
+      "description": "Find player by name",
+      "query": "SELECT playerid, namefirst, namelast, debut, finalgame FROM people WHERE namelast = 'Ruth' AND namefirst = 'Babe'",
+      "use_case": "Looking up a player's ID for further queries"
+    },
+    {
+      "category": "batting_season",
+      "description": "Get batting stats for a player in a specific year",
+      "query": "SELECT * FROM batting WHERE playerid = 'ruthba01' AND yearid = 1927",
+      "use_case": "Analyzing a single player's season performance"
+    },
+    {
+      "category": "pitching_season",
+      "description": "Get pitching stats for a player in a specific year",
+      "query": "SELECT * FROM pitching WHERE playerid = 'koufasa01' AND yearid = 1965",
+      "use_case": "Analyzing a pitcher's season performance"
+    },
+    {
+      "category": "team_batting_aggregate",
+      "description": "Get team's total batting statistics for a season",
+      "query": "SELECT teamid, yearid, SUM(hr) as total_hr, SUM(rbi) as total_rbi, AVG(ba) as team_avg FROM batting WHERE teamid = 'NYA' AND yearid = 1927 GROUP BY teamid, yearid",
+      "use_case": "Team-level offensive analysis"
+    },
+    {
+      "category": "team_pitching_aggregate",
+      "description": "Get team's pitching statistics for a season",
+      "query": "SELECT teamid, yearid, SUM(w) as total_wins, AVG(era) as team_era, SUM(so) as total_strikeouts FROM pitching WHERE teamid = 'NYA' AND yearid = 1927 GROUP BY teamid, yearid",
+      "use_case": "Team-level pitching analysis"
+    },
+    {
+      "category": "player_career",
+      "description": "Get player's career batting totals",
+      "query": "SELECT playerid, SUM(hr) as career_hr, SUM(rbi) as career_rbi, SUM(h) as career_hits FROM batting WHERE playerid = 'ruthba01' GROUP BY playerid",
+      "use_case": "Career statistics aggregation"
+    },
+    {
+      "category": "league_leaders",
+      "description": "Find home run leaders in a specific year",
+      "query": "SELECT p.namefirst, p.namelast, b.hr, b.teamid FROM batting b JOIN people p ON b.playerid = p.playerid WHERE b.yearid = 1927 ORDER BY b.hr DESC LIMIT 10",
+      "use_case": "Ranking players by a specific statistic"
+    },
+    {
+      "category": "era_comparison",
+      "description": "Get league averages for a specific year",
+      "query": "SELECT yearid, AVG(hr) as avg_hr, AVG(ba) as avg_ba, AVG(era) as avg_era FROM batting b JOIN pitching p ON b.yearid = p.yearid WHERE yearid = 1927 GROUP BY yearid",
+      "use_case": "Calculating league context for era adjustments"
+    },
+    {
+      "category": "team_standings",
+      "description": "Get team performance for a season",
+      "query": "SELECT name, yearid, w, l, (CAST(w AS FLOAT) / (w + l)) as win_pct, rank FROM teams WHERE yearid = 1927 ORDER BY rank",
+      "use_case": "Team standings and win-loss records"
+    },
+    {
+      "category": "salary_analysis",
+      "description": "Get player salaries for a specific year",
+      "query": "SELECT s.playerid, p.namefirst, p.namelast, s.salary, s.yearid FROM salaries s JOIN people p ON s.playerid = p.playerid WHERE s.yearid = 2001 ORDER BY s.salary DESC LIMIT 10",
+      "use_case": "Analyzing highest-paid players"
+    },
+    {
+      "category": "awards",
+      "description": "Find award winners for a specific year",
+      "query": "SELECT p.namefirst, p.namelast, a.awardid, a.yearid FROM awardsplayers a JOIN people p ON a.playerid = p.playerid WHERE a.yearid = 1927 AND a.awardid = 'MVP'",
+      "use_case": "Identifying award recipients"
+    },
+    {
+      "category": "fielding_position",
+      "description": "Get fielding stats for a player at a specific position",
+      "query": "SELECT * FROM fielding WHERE playerid = 'rosepe01' AND pos = '3B' AND yearid = 1975",
+      "use_case": "Position-specific defensive analysis"
+    },
+    {
+      "category": "postseason_batting",
+      "description": "Get postseason batting performance",
+      "query": "SELECT * FROM battingpost WHERE playerid = 'ruthba01' AND yearid = 1927",
+      "use_case": "Playoff performance analysis"
+    },
+    {
+      "category": "postseason_pitching",
+      "description": "Get postseason pitching performance",
+      "query": "SELECT * FROM pitchingpost WHERE teamid = 'NYA' AND yearid = 1927",
+      "use_case": "Team playoff pitching analysis"
+    },
+    {
+      "category": "allstar_appearances",
+      "description": "Get All-Star appearances for a player",
+      "query": "SELECT yearid, gameid, gamenum FROM allstarfull WHERE playerid = 'ruthba01' ORDER BY yearid",
+      "use_case": "All-Star game participation history"
+    },
+    {
+      "category": "decade_analysis",
+      "description": "Get statistics for an entire decade",
+      "query": "SELECT yearid, AVG(hr) as avg_hr, AVG(ba) as avg_ba FROM batting WHERE yearid BETWEEN 1960 AND 1969 GROUP BY yearid ORDER BY yearid",
+      "use_case": "Analyzing trends across a decade"
+    },
+    {
+      "category": "player_comparison",
+      "description": "Compare two players in the same season",
+      "query": "SELECT p.namelast, b.hr, b.rbi, b.ba FROM batting b JOIN people p ON b.playerid = p.playerid WHERE b.yearid = 1927 AND p.playerid IN ('ruthba01', 'gehrilo01')",
+      "use_case": "Side-by-side player comparisons"
+    },
+    {
+      "category": "team_decade_performance",
+      "description": "Analyze team's performance over a decade",
+      "query": "SELECT yearid, w, l, rank FROM teams WHERE teamid = 'NYA' AND yearid BETWEEN 1960 AND 1969 ORDER BY yearid",
+      "use_case": "Long-term team performance trends"
+    },
+    {
+      "category": "world_series",
+      "description": "Find World Series results for a specific year",
+      "query": "SELECT yearid, round, teamidwinner, teamidloser, wins, losses FROM seriespost WHERE yearid = 1927 AND round = 'WS'",
+      "use_case": "Championship series outcomes"
+    },
+    {
+      "category": "join_batting_people",
+      "description": "Join batting stats with player names",
+      "query": "SELECT p.namefirst, p.namelast, b.yearid, b.teamid, b.hr, b.rbi, b.ba FROM batting b INNER JOIN people p ON b.playerid = p.playerid WHERE b.yearid = 1927 AND b.hr > 30",
+      "use_case": "Combining player info with statistics"
+    },
+    {
+      "category": "multi_season_aggregate",
+      "description": "Aggregate player stats across multiple seasons",
+      "query": "SELECT playerid, COUNT(*) as seasons, SUM(hr) as total_hr, AVG(ba) as avg_ba FROM batting WHERE playerid = 'bondsba01' AND yearid BETWEEN 1999 AND 2004 GROUP BY playerid",
+      "use_case": "Multi-year performance aggregation"
+    },
+    {
+      "category": "top_teams_by_era",
+      "description": "Find best pitching staffs by ERA in a decade",
+      "query": "SELECT t.name, p.yearid, AVG(p.era) as team_era FROM pitching p JOIN teams t ON p.teamid = t.teamid AND p.yearid = t.yearid WHERE p.yearid BETWEEN 1960 AND 1969 GROUP BY t.name, p.yearid ORDER BY team_era ASC LIMIT 10",
+      "use_case": "Ranking teams by pitching performance"
+    },
+    {
+      "category": "salary_performance_correlation",
+      "description": "Compare salaries with performance",
+      "query": "SELECT p.namefirst, p.namelast, s.salary, b.hr, b.rbi FROM salaries s JOIN batting b ON s.playerid = b.playerid AND s.yearid = b.yearid JOIN people p ON s.playerid = p.playerid WHERE s.yearid = 2001 AND b.hr > 20 ORDER BY s.salary DESC",
+      "use_case": "Analyzing salary vs. production"
+    },
+    {
+      "category": "counting_stats",
+      "description": "Simple count of records",
+      "query": "SELECT COUNT(*) as total_players FROM people",
+      "use_case": "Getting record counts"
+    }
+  ],
+  "patterns": {
+    "basic_select": "SELECT columns FROM table WHERE condition",
+    "join_pattern": "SELECT columns FROM table1 JOIN table2 ON table1.key = table2.key WHERE condition",
+    "aggregation": "SELECT column, AGG_FUNCTION(column) FROM table WHERE condition GROUP BY column",
+    "sorting": "ORDER BY column DESC/ASC",
+    "limiting": "LIMIT n",
+    "date_range": "WHERE yearid BETWEEN start_year AND end_year",
+    "multiple_conditions": "WHERE condition1 AND condition2",
+    "or_conditions": "WHERE condition1 OR condition2",
+    "in_clause": "WHERE column IN (value1, value2, value3)",
+    "subquery": "WHERE column IN (SELECT column FROM table WHERE condition)"
+  },
+  "common_columns": {
+    "people": ["playerid", "namefirst", "namelast", "birthyear", "debut", "finalgame"],
+    "batting": ["playerid", "yearid", "teamid", "g", "ab", "r", "h", "2b", "3b", "hr", "rbi", "sb", "cs", "bb", "so", "ibb", "hbp", "sh", "sf", "gidp"],
+    "pitching": ["playerid", "yearid", "teamid", "w", "l", "g", "gs", "cg", "sho", "sv", "ipouts", "h", "er", "hr", "bb", "so", "baopp", "era", "ibb", "wp", "hbp", "bk", "bfp", "gf", "r"],
+    "teams": ["yearid", "teamid", "name", "w", "l", "rank", "g"],
+    "salaries": ["yearid", "teamid", "lgid", "playerid", "salary"],
+    "fielding": ["playerid", "yearid", "teamid", "pos", "g", "gs", "innouts", "po", "a", "e", "dp"]
+  },
+  "tips": [
+    "Always join 'people' table when you need player names",
+    "Use playerid as the primary key for joining player tables",
+    "yearid is consistent across all tables for temporal joins",
+    "batting and pitching tables have separate rows for each team a player played for in a season",
+    "Use SUM() for aggregating counting stats, AVG() for rate stats",
+    "ERA is stored as a decimal (e.g., 3.45), multiply by 1 if needed",
+    "Batting average (ba) may need to be calculated as h/ab in some tables",
+    "Use CAST() for division to get decimals: CAST(column AS FLOAT)",
+    "teamid and lgid can be used together for more specific queries",
+    "postseason tables (battingpost, pitchingpost) have the same structure as regular season tables"
+  ]
+}

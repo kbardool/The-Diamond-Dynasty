@@ -1,0 +1,101 @@
+[
+  {
+    "table": "people",
+    "content": "Table: people\n\nColumns:\n  - id: integer NOT NULL\n  - playerid: text NOT NULL\n  - birthyear: integer NULL\n  - birthmonth: integer NULL\n  - birthday: integer NULL\n  - birthcity: text NULL\n  - birthcountry: text NULL\n  - birthstate: text NULL\n  - deathyear: integer NULL\n  - deathmonth: integer NULL\n  - deathday: integer NULL\n  - deathcountry: text NULL\n  - deathstate: text NULL\n  - deathcity: text NULL\n  - namefirst: text NULL\n  - namelast: text NULL\n  - namegiven: text NULL\n  - weight: text NULL\n  - height: text NULL\n  - bats: text NULL\n  - throws: text NULL\n  - debut: text NULL\n  - bbrefid: text NULL\n  - finalgame: text NULL\n  - retroid: text NULL\n\nApproximate Rows: 24,023\n\nDescription: Contains biographical information about players, managers, and umpires.\n",
+    "metadata": {
+      "column_count": 25,
+      "has_foreign_keys": false,
+      "row_count": 24023
+    }
+  },
+  {
+    "table": "batting",
+    "content": "Table: batting\n\nColumns:\n  - playerid: text NOT NULL\n  - yearid: smallint NOT NULL\n  - stint: smallint NOT NULL\n  - teamid: text NULL\n  - lgid: text NULL\n  - g: smallint NULL\n  - g_batting: smallint NULL\n  - ab: smallint NULL\n  - r: smallint NULL\n  - h: smallint NULL\n  - 2B: smallint NULL\n  - 3B: smallint NULL\n  - hr: smallint NULL\n  - rbi: smallint NULL\n  - sb: smallint NULL\n  - cs: smallint NULL\n  - bb: smallint NULL\n  - so: smallint NULL\n  - ibb: smallint NULL\n  - hbp: smallint NULL\n  - sh: smallint NULL\n  - sf: smallint NULL\n  - gidp: smallint NULL\n  - g_old: smallint NULL\n\nApproximate Rows: 126,907\n\nDescription: Regular season batting statistics by player, year, and team.\n",
+    "metadata": {
+      "column_count": 24,
+      "has_foreign_keys": false,
+      "row_count": 126907
+    }
+  },
+  {
+    "table": "pitching",
+    "content": "Table: pitching\n\nColumns:\n  - playerid: text NOT NULL\n  - yearid: smallint NOT NULL\n  - stint: smallint NOT NULL\n  - teamid: text NULL\n  - lgid: text NULL\n  - w: smallint NULL\n  - l: smallint NULL\n  - g: smallint NULL\n  - gs: smallint NULL\n  - cg: smallint NULL\n  - sho: smallint NULL\n  - sv: smallint NULL\n  - ipouts: smallint NULL\n  - h: smallint NULL\n  - er: smallint NULL\n  - hr: smallint NULL\n  - bb: smallint NULL\n  - so: smallint NULL\n  - baopp: double precision NULL\n  - era: double precision NULL\n  - ibb: smallint NULL\n  - wp: smallint NULL\n  - hbp: smallint NULL\n  - bk: smallint NULL\n  - bfp: smallint NULL\n  - gf: smallint NULL\n  - r: smallint NULL\n  - sh: smallint NULL\n  - sf: smallint NULL\n  - gidp: smallint NULL\n\nApproximate Rows: 56,615\n\nDescription: Regular season pitching statistics by player, year, and team.\n",
+    "metadata": {
+      "column_count": 30,
+      "has_foreign_keys": false,
+      "row_count": 56615
+    }
+  },
+  {
+    "table": "fielding",
+    "content": "Table: fielding\n\nColumns:\n  - playerid: text NOT NULL\n  - yearid: smallint NOT NULL\n  - stint: smallint NOT NULL\n  - teamid: text NULL\n  - lgid: text NULL\n  - pos: text NOT NULL\n  - g: smallint NULL\n  - gs: smallint NULL\n  - innouts: smallint NULL\n  - po: smallint NULL\n  - a: smallint NULL\n  - e: smallint NULL\n  - dp: smallint NULL\n  - pb: smallint NULL\n  - wp: smallint NULL\n  - sb: smallint NULL\n  - cs: smallint NULL\n  - zr: double precision NULL\n\nApproximate Rows: 172,088\n\nDescription: Regular season fielding statistics by player, year, team, and position.\n",
+    "metadata": {
+      "column_count": 18,
+      "has_foreign_keys": false,
+      "row_count": 172088
+    }
+  },
+  {
+    "table": "teams",
+    "content": "Table: teams\n\nColumns:\n  - yearid: smallint NOT NULL\n  - lgid: text NOT NULL\n  - teamid: text NOT NULL\n  - franchid: text NULL\n  - divid: text NULL\n  - rank: smallint NULL\n  - g: smallint NULL\n  - ghome: smallint NULL\n  - w: smallint NULL\n  - l: smallint NULL\n  - divwin: text NULL\n  - wcwin: text NULL\n  - lgwin: text NULL\n  - wswin: text NULL\n  - r: smallint NULL\n  - ab: smallint NULL\n  - h: smallint NULL\n  - 2B: smallint NULL\n  - 3B: smallint NULL\n  - hr: smallint NULL\n  - bb: smallint NULL\n  - so: smallint NULL\n  - sb: smallint NULL\n  - cs: smallint NULL\n  - hbp: smallint NULL\n  - sf: smallint NULL\n  - ra: smallint NULL\n  - er: smallint NULL\n  - era: double precision NULL\n  - cg: smallint NULL\n  - sho: smallint NULL\n  - sv: smallint NULL\n  - ipouts: smallint NULL\n  - ha: smallint NULL\n  - hra: smallint NULL\n  - bba: smallint NULL\n  - soa: smallint NULL\n  - e: smallint NULL\n  - dp: smallint NULL\n  - fp: double precision NULL\n  - name: text NULL\n  - park: text NULL\n  - attendance: integer NULL\n  - bpf: smallint NULL\n  - ppf: smallint NULL\n  - teamidbr: text NULL\n  - teamidlahman45: text NULL\n  - teamidretro: text NULL\n\nApproximate Rows: 3,584\n\nDescription: Team statistics and standings by year.\n",
+    "metadata": {
+      "column_count": 48,
+      "has_foreign_keys": false,
+      "row_count": 3584
+    }
+  },
+  {
+    "table": "salaries",
+    "content": "Table: salaries\n\nColumns:\n  - yearid: smallint NOT NULL\n  - teamid: text NOT NULL\n  - lgid: text NOT NULL\n  - playerid: text NOT NULL\n  - salary: bigint NULL\n\nApproximate Rows: 26,428\n\nDescription: Player salary information by year.\n",
+    "metadata": {
+      "column_count": 5,
+      "has_foreign_keys": false,
+      "row_count": 26428
+    }
+  },
+  {
+    "table": "awardsplayers",
+    "content": "Table: awardsplayers\n\nColumns:\n  - playerid: text NULL\n  - awardid: text NULL\n  - yearid: integer NULL\n  - lgid: text NULL\n  - tie: text NULL\n  - notes: text NULL\n\nApproximate Rows: 12,462\n\nDescription: Individual player awards (MVP, Cy Young, etc.).\n",
+    "metadata": {
+      "column_count": 6,
+      "has_foreign_keys": false,
+      "row_count": 12462
+    }
+  },
+  {
+    "table": "allstarfull",
+    "content": "Table: allstarfull\n\nColumns:\n  - playerid: text NULL\n  - yearid: smallint NULL\n  - gamenum: smallint NULL\n  - gameid: text NULL\n  - teamid: text NULL\n  - lgid: text NULL\n  - gp: smallint NULL\n  - startingpos: text NULL\n\nApproximate Rows: 6,344\n\nDescription: All-Star game appearances.\n",
+    "metadata": {
+      "column_count": 8,
+      "has_foreign_keys": false,
+      "row_count": 6344
+    }
+  },
+  {
+    "table": "seriespost",
+    "content": "Table: seriespost\n\nColumns:\n  - yearid: smallint NOT NULL\n  - round: text NOT NULL\n  - teamidwinner: text NULL\n  - lgidwinner: text NULL\n  - teamidloser: text NULL\n  - lgidloser: text NULL\n  - wins: smallint NULL\n  - losses: smallint NULL\n  - ties: smallint NULL\n\nApproximate Rows: 429\n\nDescription: Postseason series results.\n",
+    "metadata": {
+      "column_count": 9,
+      "has_foreign_keys": false,
+      "row_count": 429
+    }
+  },
+  {
+    "table": "battingpost",
+    "content": "Table: battingpost\n\nColumns:\n  - yearid: smallint NOT NULL\n  - round: text NOT NULL\n  - playerid: text NOT NULL\n  - teamid: text NULL\n  - lgid: text NULL\n  - g: smallint NULL\n  - ab: smallint NULL\n  - r: smallint NULL\n  - h: smallint NULL\n  - 2B: smallint NULL\n  - 3B: smallint NULL\n  - hr: smallint NULL\n  - rbi: smallint NULL\n  - sb: smallint NULL\n  - cs: smallint NULL\n  - bb: smallint NULL\n  - so: smallint NULL\n  - ibb: smallint NULL\n  - hbp: smallint NULL\n  - sh: smallint NULL\n  - sf: smallint NULL\n  - gidp: smallint NULL\n\nApproximate Rows: 18,171\n\nDescription: Postseason batting statistics.\n",
+    "metadata": {
+      "column_count": 22,
+      "has_foreign_keys": false,
+      "row_count": 18171
+    }
+  },
+  {
+    "table": "pitchingpost",
+    "content": "Table: pitchingpost\n\nColumns:\n  - playerid: text NOT NULL\n  - yearid: smallint NOT NULL\n  - round: text NOT NULL\n  - teamid: text NULL\n  - lgid: text NULL\n  - w: smallint NULL\n  - l: smallint NULL\n  - g: smallint NULL\n  - gs: smallint NULL\n  - cg: smallint NULL\n  - sho: smallint NULL\n  - sv: smallint NULL\n  - ipouts: integer NULL\n  - h: smallint NULL\n  - er: smallint NULL\n  - hr: smallint NULL\n  - bb: smallint NULL\n  - so: smallint NULL\n  - baopp: double precision NULL\n  - era: double precision NULL\n  - ibb: smallint NULL\n  - wp: smallint NULL\n  - hbp: smallint NULL\n  - bk: smallint NULL\n  - bfp: smallint NULL\n  - gf: smallint NULL\n  - r: smallint NULL\n  - sh: smallint NULL\n  - sf: smallint NULL\n  - gidp: smallint NULL\n\nApproximate Rows: 7,233\n\nDescription: Postseason pitching statistics.\n",
+    "metadata": {
+      "column_count": 30,
+      "has_foreign_keys": false,
+      "row_count": 7233
+    }
+  }
+]
