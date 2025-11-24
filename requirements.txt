@@ -1,0 +1,25 @@
+# Core AI and Agent Framework
+google-adk>=0.1.0
+google-generativeai>=0.7.0
+
+# Database
+psycopg2-binary>=2.9.9
+
+# Vector Database and Embeddings
+faiss-cpu>=1.7.4
+sentence-transformers>=2.2.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Configuration and Utilities
+pydantic>=2.0.0
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+
+# Logging
+colorlog>=6.7.0
+
+# MCP (Model Context Protocol) - if available via pip
+# Note: MCP Toolbox may need to be installed separately based on Google's distribution method

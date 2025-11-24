@@ -1,0 +1,198 @@
+# Baseball POC - Configuration File
+# The Diamond Dynasty Analyst - Version 1.0
+
+# ============================================
+# LLM Configuration
+# ============================================
+llm:
+  model_name: "gemini-2.0-flash-exp"
+  temperature: 0.1
+  max_tokens: 8192
+
+# ============================================
+# Database Configuration
+# ============================================
+database:
+  host: "localhost"
+  port: 5432
+  dbname: "baseball"
+  user: "agent_user"      # Replace with your PostgreSQL username
+  password: "@gent_pa55w0rd$"  # Replace with your PostgreSQL password
+  
+# ============================================
+# Agent Configuration
+# ============================================
+agents:
+  # Timeout for sub-agent operations (in seconds)
+  sub_agent_timeout: 30
+  
+  # Root Agent settings
+  root_agent:
+    name: "General Manager"
+    role: "orchestrator"
+  
+  # Sub-Agent settings with table access restrictions
+  scout_agent:
+    name: "Scout"
+    role: "batting_fielding_specialist"
+    allowed_tables:
+      - "people"
+      - "batting"
+      - "battingpost"
+      - "fielding"
+      - "salaries"
+      - "awardsplayers"
+      - "allstarfull"
+  
+  ace_agent:
+    name: "Ace"
+    role: "pitching_specialist"
+    allowed_tables:
+      - "people"
+      - "pitching"
+      - "pitchingpost"
+      - "salaries"
+      - "awardsplayers"
+  
+  historian_agent:
+    name: "Historian"
+    role: "context_analytics_specialist"
+    allowed_tables:
+      - "people"
+      - "teams"
+      - "batting"
+      - "pitching"
+      - "seriespost"
+      - "battingpost"
+      - "pitchingpost"
+      - "awardsplayers"
+      - "allstarfull"
+
+# ============================================
+# Context Management
+# ============================================
+context_management:
+  # Triggers for context compaction
+  compaction_triggers:
+    max_tokens_threshold: 10000
+    max_rows_threshold: 200
+  
+  # Aggregation settings
+  aggregation:
+    top_n_performers: 10
+    bottom_n_context: 5
+    include_outliers: true
+    include_metadata: true
+
+# ============================================
+# Memory and Session
+# ============================================
+memory:
+  # Number of conversation turns to remember
+  conversation_turns: 3
+  
+  # Session timeout (in minutes, null means until script/notebook closes)
+  session_timeout: null
+
+# ============================================
+# Logging Configuration
+# ============================================
+logging:
+  # Log level: DEBUG, INFO, ERROR
+  log_level: "INFO"
+  
+  # Log file path
+  log_file: "logs/baseball_poc.log"
+  
+  # Console output
+  console_output: true
+  
+  # What to log
+  log_components:
+    agent_decisions: true
+    sql_queries: true
+    query_results_summary: true
+    token_usage: true
+    errors: true
+    execution_time: true
+
+# ============================================
+# Schema RAG Configuration
+# ============================================
+schema_rag:
+  # FAISS vector store settings
+  vector_store_path: "schema_rag/schema_data/faiss_index"
+  
+  # Embedding model
+  embedding_model: "all-MiniLM-L6-v2"
+  
+  # Number of schema documents to retrieve
+  top_k_results: 3
+  
+  # Schema data paths
+  schema_metadata_path: "schema_rag/schema_data/schema_docs.json"
+  sample_queries_path: "schema_rag/schema_data/sample_queries.json"
+
+# ============================================
+# MCP Configuration
+# ============================================
+mcp:
+  # MCP server settings (local)
+  server_type: "local"
+  postgres_mcp_path: null  # Set if MCP server is at a specific path
+
+# ============================================
+# Error Handling
+# ============================================
+error_handling:
+  # SQL errors
+  sql_error_action: "log_and_clarify"
+  
+  # Empty result sets
+  empty_result_message: "I have failed to find data that would answer your question"
+  
+  # Agent failures
+  agent_failure_action: "abort_and_report"
+  
+  # Ambiguous queries
+  ambiguous_query_action: "ask_clarification"
+
+# ============================================
+# Custom Tools Configuration
+# ============================================
+custom_tools:
+  # Use hybrid approach: pre-built tools + code execution
+  strategy: "hybrid"
+  
+  # Era definitions (for Historian agent)
+  baseball_eras:
+    deadball: [1900, 1919]
+    live_ball: [1920, 1945]
+    integration: [1947, 1960]
+    expansion: [1961, 1976]
+    free_agency: [1977, 1993]
+    steroid: [1994, 2005]
+    modern: [2006, 2024]
+
+# ============================================
+# Performance Settings
+# ============================================
+performance:
+  # Enable parallel execution when possible
+  enable_parallel_execution: true
+  
+  # Maximum concurrent sub-agents
+  max_concurrent_agents: 3
+
+# ============================================
+# Output Configuration
+# ============================================
+output:
+  # Include comparison tables in responses
+  include_tables: true
+  
+  # Response format
+  format: "narrative_with_structured_elements"
+  
+  # Citation style
+  cite_sources: true
