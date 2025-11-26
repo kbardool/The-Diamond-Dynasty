@@ -37,10 +37,8 @@ class SchemaVectorStore:
         print(f"Loading embedding model: {embedding_model}")
         self.model = SentenceTransformer(embedding_model)
         print("✓ Embedding model loaded")
-        print("Model info:", end=" ")
-        print(self.model)  # Trigger model loading
-        print("Model card data:", end=" ")
-        print(self.model.model_card_data)  # Trigger model loading
+        # print("Model card data:", end=" ")
+        # print(self.model.model_card_data)  # Trigger model loading
         self.index = None
         self.documents = []
         self.metadata = []
@@ -164,8 +162,8 @@ class SchemaVectorStore:
         
         # Verify model matches
         print("SchemaVectorStore.load() - Verifying embedding model name...")
-        print(f"model.model_card_data.model_name: {self.model.model_card_data.model_name}")
-        print(f"model.model_card_data.model_id: {self.model.model_card_data.model_id}")
+        # print(f"model.model_card_data.model_name: {self.model.model_card_data.model_name}")
+        # print(f"model.model_card_data.model_id: {self.model.model_card_data.model_id}")
         # if self.embedding_model_name != self.model.model_card_data.model_name:
         #     print(f"Warning: Loaded model ({self.embedding_model_name}) differs from current model ({self.model.model_card_data.model_name})")
         
@@ -234,7 +232,7 @@ class SchemaQueryInterface:
     High-level interface for agents to query schema information.
     """
     
-    def __init__(self, vector_store_path: Path, embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"):
+    def __init__(self, vector_store_path: Path = None, embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"):
         """
         Initialize the query interface.
         
@@ -242,6 +240,9 @@ class SchemaQueryInterface:
             vector_store_path: Path to the FAISS index directory
             embedding_model: Name of the sentence-transformer model
         """
+        if vector_store_path is None:
+                project_root = Path(__file__).parent.parent
+                vector_store_path = project_root / 'schema_rag' / 'schema_data' / 'faiss_index'
         print(f"Initializing SchemaQueryInterface.vector_store - embedding model: {embedding_model}")
         self.vector_store = SchemaVectorStore(embedding_model)
         print(f"Loading vector store from : {vector_store_path}")

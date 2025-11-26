@@ -25,12 +25,16 @@ database:
 agents:
   # Timeout for sub-agent operations (in seconds)
   sub_agent_timeout: 30
-  
+
+  # Default model for sub-agents (Scout, Ace, Historian)
+  sub_agent_default_model: "gemini-2.5-flash"
+
   # Root Agent settings
   root_agent:
     name: "General Manager"
     role: "orchestrator"
-  
+    default_model: "gemini-2.5-pro"
+
   # Sub-Agent settings with table access restrictions
   scout_agent:
     name: "Scout"

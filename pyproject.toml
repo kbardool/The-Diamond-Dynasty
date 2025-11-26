@@ -51,7 +51,7 @@ dev = [
 
 [tool.setuptools]
 package-dir = {"" = "."}
-packages = ["agents", "tools", "schema_rag", "utils"]
+packages = ["agents_adk", "tools", "schema_rag", "utils", "context_management", "callbacks"]
 
 [tool.setuptools.package-data]
 "*" = ["*.yaml", "*.json"]

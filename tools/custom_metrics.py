@@ -93,7 +93,7 @@ class OffensiveMetrics:
         return round(total_bases / at_bats, 3)
     
     @staticmethod
-    def calculate_ops(obp: float, slg: float) -> float:
+    def calculate_on_base_plus_slugging(obp: float, slg: float) -> float:
         """
         Calculate OPS (On-base Plus Slugging).
         
@@ -110,22 +110,30 @@ class OffensiveMetrics:
     
     @staticmethod
     def calculate_ops_from_components(
-        hits: int,
-        walks: int,
-        hit_by_pitch: int,
-        at_bats: int,
-        sacrifice_flies: int,
         singles: int,
         doubles: int,
         triples: int,
-        home_runs: int
+        home_runs: int,
+        at_bats: int,
+        hits: int,
+        walks: int,
+        hit_by_pitch: int,
+        sacrifice_flies: int,
     ) -> float:
         """
         Calculate OPS from raw statistics.
         
         Args:
-            All batting statistics needed for OBP and SLG
-            
+            singles: Single hits
+            doubles: Double hits (2B)
+            triples: Triple hits (3B)
+            home_runs: Home runs (HR)
+            at_bats: Total at bats
+            hits: Total hits
+            walks: Total walks (BB)
+            hit_by_pitch: Times hit by pitch (HBP)
+            sacrifice_flies: Sacrifice flies (SF)
+        
         Returns:
             OPS value
         """
@@ -135,7 +143,7 @@ class OffensiveMetrics:
         slg = OffensiveMetrics.calculate_slugging_percentage(
             singles, doubles, triples, home_runs, at_bats
         )
-        return OffensiveMetrics.calculate_ops(obp, slg)
+        return OffensiveMetrics.calculate_on_base_plus_slugging(obp, slg)
     
     @staticmethod
     def calculate_ops_plus(player_ops: float, league_ops: float, park_factor: float = 1.0) -> int:
