@@ -1,7 +1,7 @@
 # Agentic Project - Version Tracking
 
-**Project:** The Diamond Dynasty Analyst - Baseball Agentic AI POC  
-**Current Version:** Phase 4.2.01  
+**Project:** The Diamond Dynasty Analyst - Baseball Agentic AI POC
+**Current Version:** Phase 4.3
 **Last Updated:** November 26, 2025
 
 ---
@@ -107,6 +107,81 @@
 - [agentic-project-phase-4.2-adk.zip](computer:///mnt/user-data/outputs/agentic-project-phase-4.2-adk.zip) (90 KB)
 - [PHASE_4.2_COMPLETE_ADK.md](computer:///mnt/user-data/outputs/PHASE_4.2_COMPLETE_ADK.md)
 - [PHASE_4.2_DELIVERY_SUMMARY.md](computer:///mnt/user-data/outputs/PHASE_4.2_DELIVERY_SUMMARY.md)
+
+---
+
+### Phase 4.3: Architecture Improvements and Code Cleanup
+**Version:** 4.3
+**Date:** November 26, 2025
+**Status:** ✅ Complete and Deployed
+
+**Type:** Minor Version (Architectural Changes + New Features)
+
+**Major Changes:**
+
+1. **Documentation Enhancement**
+   - Created comprehensive CLAUDE.md for future Claude Code instances
+   - Includes common development commands and workflows
+   - Documents high-level architecture and agent responsibilities
+   - Provides development patterns and configuration guidance
+   - Links to key files throughout the codebase
+
+2. **Refactored Agent Instantiation**
+   - Moved root_agent instantiation from scripts into create_runner()
+   - Simplified test and example scripts by removing redundant imports
+   - create_runner() now auto-instantiates root_agent when not provided
+   - Maintains backward compatibility with optional agent parameter
+
+3. **Configurable Model Names**
+   - All agent models now configurable via config.yaml
+   - Added `agents:root_agent:default_model` for Root Agent (gemini-2.5-pro)
+   - Added `agents:sub_agent_default_model` for Scout, Ace, Historian (gemini-2.5-flash)
+   - Implemented config loading with graceful fallback
+   - Allows easy model switching without code changes
+
+4. **Legacy Code Archival**
+   - Moved obsolete agents/ folder to archive/legacy_agents/
+   - Archived legacy test/example scripts
+   - Created archive/README.md documenting deprecated code
+   - Updated pyproject.toml to reference agents_adk
+   - Updated CLAUDE.md to reflect single ADK implementation
+
+**Modified Files:**
+- `config/config.yaml` - Added model configuration parameters
+- `context_management/context_manager.py` - Updated create_runner signature
+- `scripts/test_adk_agents.py` - Simplified all 8 test functions
+- `scripts/example_adk_usage.py` - Simplified all 5 example functions
+- `agents_adk/root_agent.py` - Reads root_agent:default_model
+- `agents_adk/scout_agent.py` - Reads sub_agent_default_model
+- `agents_adk/ace_agent.py` - Reads sub_agent_default_model
+- `agents_adk/historian_agent.py` - Reads sub_agent_default_model
+- `pyproject.toml` - Updated package references
+- `CLAUDE.md` - Created comprehensive documentation
+
+**Archived:**
+- `agents/` → `archive/legacy_agents/agents/`
+- `scripts/example_agents.py` → `archive/legacy_agents/`
+- `scripts/test_agents.py` → `archive/legacy_agents/`
+- `scripts/quick_test.py` → `archive/legacy_agents/`
+- `scripts/verify_env_loading.py` → `archive/legacy_agents/`
+
+**Benefits:**
+- ✅ Cleaner API - Test scripts are simpler and more focused
+- ✅ Better Documentation - Future developers can ramp up quickly
+- ✅ Centralized Configuration - Model selection managed in config file
+- ✅ Organized Codebase - Active vs archived code clearly separated
+- ✅ Easier Maintenance - Agent initialization in one place
+
+**Testing Status:**
+- ✅ Code refactoring verified
+- ✅ Configuration loading tested
+- ✅ Git commit successful (097b371)
+- ✅ Pushed to remote repository
+
+**Commit:**
+- Hash: 097b371
+- Message: "Phase 4.3: Architecture Improvements and Code Cleanup"
+- Files Changed: 42 files (+7,638 additions, -773 deletions)
 
 ---
 
@@ -217,31 +292,56 @@
 ## Current Project Structure
 
 ```
-agentic-project/ (Phase 4.2.01)
-├── agents_adk/              # Phase 4.2 - ADK agents
+agentic-project/ (Phase 4.3)
+├── agents_adk/              # Phase 4.2-4.3 - ADK agents (ACTIVE)
 │   ├── adk_tools.py        # Phase 4.2.01 - Fixed imports
-│   ├── scout_agent.py
-│   ├── ace_agent.py
-│   ├── historian_agent.py
-│   └── root_agent.py
-├── context_management/      # Phase 4.2 - Session/Memory
-│   └── context_manager.py
+│   ├── scout_agent.py      # Phase 4.3 - Configurable model
+│   ├── ace_agent.py        # Phase 4.3 - Configurable model
+│   ├── historian_agent.py  # Phase 4.3 - Configurable model
+│   └── root_agent.py       # Phase 4.3 - Configurable model
+├── context_management/      # Phase 4.2-4.3 - Session/Memory
+│   └── context_manager.py  # Phase 4.3 - Auto-instantiates root_agent
+├── archive/                 # Phase 4.3 - Legacy code preservation
+│   ├── README.md           # Documentation of archived code
+│   └── legacy_agents/      # Deprecated custom agent implementation
+│       ├── agents/         # Original agent implementations
+│       ├── example_agents.py
+│       ├── test_agents.py
+│       ├── quick_test.py
+│       └── verify_env_loading.py
 ├── tools/                   # Phase 3 - Custom tools
 │   ├── custom_metrics.py
 │   ├── era_definitions.py
 │   ├── league_comparisons.py
 │   └── mcp_tools.py
 ├── schema_rag/              # Phase 2 - Schema RAG
+├── callbacks/               # Phase 4.2 - Custom callbacks
 ├── config/                  # Phase 1 - Configuration
+│   └── config.yaml         # Phase 4.3 - Added model configs
 ├── scripts/
-│   ├── test_adk_agents.py  # Phase 4.2 - ADK tests
-│   └── example_adk_usage.py # Phase 4.2 - Usage examples
+│   ├── test_adk_agents.py  # Phase 4.3 - Simplified
+│   └── example_adk_usage.py # Phase 4.3 - Simplified
+├── CLAUDE.md                # Phase 4.3 - Developer documentation
+├── VERSION_TRACKING.md      # Phase 4.3 - Version history
+├── pyproject.toml           # Phase 4.3 - Updated packages
 └── requirements.txt         # Updated for ADK
 ```
 
 ---
 
 ## Installation Requirements by Version
+
+### Phase 4.3 (Current):
+```bash
+# Core requirement
+pip install google-adk>=1.19.0 --break-system-packages
+
+# All dependencies
+pip install -r requirements.txt --break-system-packages
+
+# Verify installation
+python -c "from agents_adk import root_agent; print('✓ Phase 4.3 ready')"
+```
 
 ### Phase 4.2 and 4.2.01:
 ```bash
@@ -272,7 +372,14 @@ pip install faiss-cpu sentence-transformers
 
 ## Testing Status
 
-### Phase 4.2.01 (Current):
+### Phase 4.3 (Current):
+- ✅ **Code Refactoring:** All changes verified
+- ✅ **Configuration Loading:** Tested successfully
+- ✅ **Git Integration:** Committed and pushed
+- ⏳ **Runtime Test:** Awaiting user testing
+- ⏳ **Full Test Suite:** Awaiting user testing
+
+### Phase 4.2.01:
 - ⏳ **Import Test:** Awaiting google-adk installation
 - ⏳ **Quick Test:** Not yet run
 - ⏳ **Full Test Suite:** Not yet run
@@ -296,10 +403,10 @@ pip install faiss-cpu sentence-transformers
 
 ## Next Release Planned
 
-### Phase 4.2.02 (If Needed):
-- Additional bug fixes based on testing
+### Phase 4.4 (If Needed):
+- Additional refinements based on testing
 - Performance optimizations
-- Documentation updates
+- Enhanced error handling
 
 ### Phase 5:
 - Production memory services (VertexAiMemoryBankService)
@@ -312,19 +419,26 @@ pip install faiss-cpu sentence-transformers
 
 ## Quick Reference Commands
 
-### Install Current Version (4.2.01):
+### Install Current Version (4.3):
 ```bash
-# Extract files
-unzip agentic-project-phase-4.2.01-adk.zip
-cd agentic-project-phase-4.2.01-adk
+# Clone repository
+git clone https://github.com/kbardool/baseball-agentic-analyst.git
+cd baseball-agentic-analyst
 
 # Install ADK
 pip install google-adk --break-system-packages
 
-# Test import
-python -c "from agents_adk import root_agent; print('✓ ADK agents ready')"
+# Install all dependencies
+pip install -r requirements.txt
 
-# Run quick test
+# Configure environment
+cp .env.example .env
+# Edit .env with your API keys and database credentials
+
+# Verify installation
+python -c "from agents_adk import root_agent; print('✓ Phase 4.3 ready')"
+
+# Run tests
 python scripts/test_adk_agents.py --quick
 ```
 
@@ -341,12 +455,19 @@ ls -la agents_adk/ context_management/
 
 ## Support and Documentation
 
-### Current Version (4.2.01):
+### Current Version (4.3):
+- **Developer Guide:** CLAUDE.md
+- **Version History:** VERSION_TRACKING.md (this file)
+- **Architecture:** See CLAUDE.md for detailed architecture documentation
+- **Installation:** See "Installation Requirements" section above
+- **Configuration:** config/config.yaml with model settings
+
+### Previous Version (4.2.01):
 - **Fix Summary:** agentic-project-phase-4.2.01-fixes.md
 - **Installation:** See "Installation Requirements" section above
 - **Testing:** Run test suite after installation
 
-### Previous Version (4.2):
+### Phase 4.2:
 - **Complete Guide:** PHASE_4.2_GUIDE_ADK.md (inside zip)
 - **Implementation Summary:** PHASE_4.2_COMPLETE_ADK.md
 - **Delivery Summary:** PHASE_4.2_DELIVERY_SUMMARY.md
@@ -360,18 +481,26 @@ ls -la agents_adk/ context_management/
 ## Summary
 
 **Current Status:**
-- ✅ Phase 4.2.01 ready for testing
-- ✅ All import issues fixed
-- ✅ All method signatures corrected
-- ⏳ Awaiting google-adk installation
-- ⏳ Awaiting test results
+- ✅ Phase 4.3 complete and deployed
+- ✅ Architecture improvements implemented
+- ✅ Configuration system enhanced
+- ✅ Legacy code archived
+- ✅ Documentation comprehensive
+- ✅ Committed to git (097b371)
+- ✅ Pushed to remote repository
+
+**Key Improvements in Phase 4.3:**
+1. **Developer Experience** - CLAUDE.md makes onboarding easier
+2. **Cleaner API** - Simplified test and example scripts
+3. **Flexible Configuration** - Model selection via config.yaml
+4. **Code Organization** - Clear separation of active vs archived code
 
 **Next Steps:**
-1. Install google-adk package
-2. Run import test
-3. Run quick test
-4. Run full test suite
-5. Report any issues for 4.2.02 (if needed)
+1. User testing of Phase 4.3 features
+2. Validate configurable models work correctly
+3. Test with different model configurations
+4. Performance benchmarking
+5. Prepare for Phase 5 (advanced features)
 
 ---
 
