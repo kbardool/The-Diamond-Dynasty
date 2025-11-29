@@ -1,0 +1,1 @@
+SchemaQueryInterface.get_tips has invalid parm top_k

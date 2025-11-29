@@ -34,7 +34,7 @@ if TYPE_CHECKING:
 
 SYS_INSTRUCTION_MAX_LENGTH = 70
 ARGUMENTS_MAX_LENGTH = 1000
-CONTENT_MAX_LENGTH = 500
+CONTENT_MAX_LENGTH =1500
 datetime_now = datetime.datetime.now
 
 class LoggingPlugin(BasePlugin):
@@ -77,6 +77,7 @@ class LoggingPlugin(BasePlugin):
         user_message: types.Content,
     ) -> Optional[types.Content]:
         """Log user message and invocation start."""
+        print(f"   ")
         self._log(f"🚀 USER MESSAGE RECEIVED")
         self._log(f"   Invocation ID: {invocation_context.invocation_id}")
         self._log(f"   Session ID: {invocation_context.session.id}")
@@ -95,6 +96,7 @@ class LoggingPlugin(BasePlugin):
         self, *, invocation_context: InvocationContext
     ) -> Optional[types.Content]:
         """Log invocation start."""
+        print(f"   ")
         self._log(f"🏃 INVOCATION STARTING")
         self._log(f"   Invocation ID: {invocation_context.invocation_id}")
         self._log(
@@ -107,6 +109,7 @@ class LoggingPlugin(BasePlugin):
         self, *, invocation_context: InvocationContext, event: Event
     ) -> Optional[Event]:
         """Log events yielded from the runner."""
+        print(f"   ")
         self._log(f"📢 EVENT YIELDED")
         self._log(f"   Event ID: {event.id}")
         self._log(f"   Author: {event.author}")
@@ -144,7 +147,8 @@ class LoggingPlugin(BasePlugin):
         self, *, agent: BaseAgent, callback_context: CallbackContext
     ) -> Optional[types.Content]:
         """Log agent execution start."""
-        self._log(f"🤖 AGENT STARTING")
+        print(f"   ")
+        self._log(f"   🤖 AGENT STARTING")
         self._log(f"   Agent Name: {callback_context.agent_name}")
         self._log(f"   Invocation ID: {callback_context.invocation_id}")
         if callback_context._invocation_context.branch:
@@ -173,9 +177,14 @@ class LoggingPlugin(BasePlugin):
         max_length: int = SYS_INSTRUCTION_MAX_LENGTH
     ) -> Optional[LlmResponse]:
         """Log LLM request before sending to model."""
+        print(f"   ")
         self._log(f"🧠 LLM REQUEST")
         self._log(f"   Model: {llm_request.model or 'default'}")
         self._log(f"   Agent: {callback_context.agent_name}")
+        # Log available tools
+        if llm_request.tools_dict:
+            tool_names = list(llm_request.tools_dict.keys())
+            self._log(f"   Available Tools: {tool_names}")
 
         # Log system instruction if present
         if llm_request.config and llm_request.config.system_instruction:
@@ -183,21 +192,21 @@ class LoggingPlugin(BasePlugin):
             if len(llm_request.config.system_instruction) > max_length:
                 sys_instruction += "..."
             self._log(f"   System Instruction: '{sys_instruction}'")
-
+        
+        
+        if llm_request.contents:
+            self._log(f"   LLM Request - Contains {len(llm_request.contents)} content parts.")
+            self.display_llm_request(llm_request)
         # Note: Content logging removed due to type compatibility issues
         # Users can still see content in the LLM response
-
-        # Log available tools
-        if llm_request.tools_dict:
-            tool_names = list(llm_request.tools_dict.keys())
-            self._log(f"   Available Tools: {tool_names}")
-
         return None
 
+       
     async def after_model_callback(
         self, *, callback_context: CallbackContext, llm_response: LlmResponse
     ) -> Optional[LlmResponse]:
         """Log LLM response after receiving from model."""
+        print(f"   ")
         self._log(f"🧠 LLM RESPONSE")
         self._log(f"   Agent: {callback_context.agent_name}")
 
@@ -205,21 +214,103 @@ class LoggingPlugin(BasePlugin):
             self._log(f"   ❌ ERROR - Code: {llm_response.error_code}")
             self._log(f"   Error Message: {llm_response.error_message}")
         else:
-            self._log(f"   Content: {self._format_content(llm_response.content)}")
+            if llm_response.usage_metadata:
+                self._log(
+                "   Token Usage - Input:"
+                f" {llm_response.usage_metadata.prompt_token_count}, Output:"
+                f" {llm_response.usage_metadata.candidates_token_count}"
+            )
             if llm_response.partial:
                 self._log(f"   Partial: {llm_response.partial}")
             if llm_response.turn_complete is not None:
                 self._log(f"   Turn Complete: {llm_response.turn_complete}")
-
+            if llm_response.content:
+                self._log(f"   LLM Response - Content {type(llm_response.content)} content parts.") 
+                self.display_llm_response(llm_response)
+        # p = types.Content
         # Log usage metadata if available
-        if llm_response.usage_metadata:
-            self._log(
-            "   Token Usage - Input:"
-            f" {llm_response.usage_metadata.prompt_token_count}, Output:"
-            f" {llm_response.usage_metadata.candidates_token_count}"
-        )
 
+        
         return None
+
+    def display_llm_request(self, llm_request: LlmRequest) -> str:
+        """Helper method to format LLM response content for display."""
+        result = "None"
+        if not llm_request.contents:
+            return result
+        else:
+            for content_id, content in enumerate(llm_request.contents,1):
+                print("="*150)
+                print(f"LLM Request - Content # {content_id}   Num of part: {len(content.parts)}")
+                print("="*150)
+                parts = []
+                for part_id,part in enumerate(content.parts,1):
+                    if part.text:
+                        print(f"[Part # {part_id} | Text:]")  
+                        print(part.text.strip())
+                        parts.append(part.text.strip())
+                    elif part.function_call:
+                        print(f"[Part # {part_id} | Function Call: {part.function_call.name}]")
+                        print(f"Function Call args: {part.function_call.args}")
+                        parts.append(f"[Function Call: {part.function_call.name}]")
+                    elif part.function_response:
+                        print(f"[Part # {part_id} | Function Response: {part.function_response.name}]")
+                        print(f"Function Response content: {part.function_response.response}")
+                        parts.append(f"[Function Response: {part.function_response.name}]")                       
+                    elif part.code_execution_result:
+                        print(f"[Part # {part_id} | Code Execution Result:]")
+                        print("[Code Execution Result]")
+                        parts.append("[Code Execution Result]")
+                    else:
+                        print(f"[Part # {part_id} | [Other Part]")
+                        parts.append("[Other Part]")
+                    print("-"*150)
+            result=" \n ".join(parts)
+            # print("LLM Response Content:", result)
+            # print("#"*150+'\n') 
+        return result    
+
+    def display_llm_response(self, llm_response: LlmResponse) -> str:   
+        """Helper method to format LLM response content for display."""
+        result = "None"
+        print("\n"+"#"*150)
+        print(llm_response)
+        print("#"*150)
+        if not llm_response.content:
+            return result
+        else:
+            for content_id, content in enumerate(llm_response.content,1):
+                print("\n"+"="*150)
+                print(f"LLM Response - Content # {content_id} ")    
+                # print(content)
+                print("="*150+"\n")
+                parts = []
+                if content[0] == 'parts':
+                    for part in content[1]:
+                        if part.text:
+                            print(f"[Text:]")  
+                            print(part.text.strip())
+                            parts.append(part.text.strip())
+                        elif part.function_call:
+                            print(f"[Function Call: {part.function_call.name}]")
+                            print(f"Function Call args: {part.function_call.args}")
+            #             parts.append(f"[Function Call: {part.function_call.name}]")
+                        elif part.function_response:
+                            print(f"[Function Response: {part.function_response.name}]")
+                            print(f"Function Response content: {part.function_response.response}")
+            #             parts.append(f"[Function Response: {part.function_response.name}]")
+                        elif part.code_execution_result:
+                            print("[Code Execution Result]")
+            #             parts.append("[Code Execution Result]")
+                        else:
+                            print("[Other Part]")
+                            print(part)
+            #             parts.append("[Other Part]")
+                    print("-"*150, '\n')
+            # result=" \n ".join(parts)
+            print("#"*150+'\n') 
+        return result       
+        
 
     async def on_model_error_callback(
         self,
@@ -229,6 +320,7 @@ class LoggingPlugin(BasePlugin):
         error: Exception,
     ) -> Optional[LlmResponse]:
         """Log LLM error."""
+        print(f"   ")
         self._log(f"🧠 LLM ERROR")
         self._log(f"   Agent: {callback_context.agent_name}")
         self._log(f"   Error: {error}")
@@ -246,6 +338,7 @@ class LoggingPlugin(BasePlugin):
         tool_context: ToolContext,
     ) -> Optional[dict]:
         """Log tool execution start."""
+        print(f"   ")
         self._log(f"🔧 TOOL STARTING - {tool.name}")
         # self._log(f"   Tool Name: {tool.name}")
         self._log(f"   Agent: {tool_context.agent_name}")
@@ -262,6 +355,7 @@ class LoggingPlugin(BasePlugin):
         result: dict,
     ) -> Optional[dict]:
         """Log tool execution completion."""
+        print(f"   ")
         self._log(f"🔧 TOOL COMPLETED -  {tool.name} ")
         # self._log(f"   Tool Name: {tool.name}")
         self._log(f"   Agent: {tool_context.agent_name}")
@@ -281,6 +375,7 @@ class LoggingPlugin(BasePlugin):
         error: Exception,
     ) -> Optional[dict]:
         """Log tool error."""
+        print(f"   ")
         self._log(f"🔧 TOOL ERROR")
         self._log(f"   Tool Name: {tool.name}")
         self._log(f"   Agent: {tool_context.agent_name}")

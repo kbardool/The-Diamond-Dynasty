@@ -10,6 +10,7 @@ import yaml
 from pathlib import Path
 from google.adk.agents import Agent
 from google.adk.models.google_llm import Gemini
+from google.adk.planners.built_in_planner import BuiltInPlanner
 from google.genai import types
 
 from .adk_tools import ACE_TOOLS
@@ -123,6 +124,12 @@ def create_ace_agent(model_name: str = None) -> Agent:
         instruction=ACE_INSTRUCTION,
         description="Baseball pitching specialist. Analyzes pitcher performance, "
                    "effectiveness metrics, and pitching trends.",
+        planner=BuiltInPlanner(
+            thinking_config=types.ThinkingConfig(
+                include_thoughts=True,
+                thinking_budget=1024,
+            ),
+        ),                   
         tools=ACE_TOOLS
     )
 

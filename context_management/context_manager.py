@@ -154,9 +154,10 @@ async def run_query(runner: Runner,
         Final agent response text
     """
     from google.genai import types
-    print(f"Running query for user '{user_id}' in session '{session_id}'...")
-    print(f"runner.session_service: {runner.session_service}    ")
- 
+    print(f"context_runner.run_query() : " \
+          f"     user : '{user_id}'    session: '{session_id} "
+          f"     query: '{query}'")
+  
     # Create or get session
     session_service = runner.session_service
     try:
@@ -182,11 +183,11 @@ async def run_query(runner: Runner,
         session_id=session.id,
         new_message=content
     ):
-        print(f"\nRunning query for user '{user_id}' in session '{session_id}'..."),
-        print("="*150)
-        print(f"Event: ")
-        print(f"{event}")
-        print("="*150, '\n')
+        # print(f"\nRunning query for user '{user_id}' in session '{session_id}'..."),
+        # print("="*150)
+        # print(f"Event: ")
+        # print(f"{event}")
+        # print("="*150, '\n')
               
         # if event.is_final_response() and event.content and event.content.parts:
             # show_query_results(event)  # Show any function call results
@@ -210,7 +211,7 @@ def get_final_results(response):
             response_code = response.content.parts[0].function_response.response
             if "result" in response_code and response_code["result"]:
                 final_response = response.content.parts[0].function_response.response['result']
-                print(f"\n\nGenerated Response :\n ", response_code["result"])
+                # print(f"\n\nGenerated Response :\n ", response_code["result"])
         elif (response.content.parts[0].text):
             final_response = response.content.parts[0].text 
         else:
