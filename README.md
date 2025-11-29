@@ -8,7 +8,7 @@
       </P>
     </td>
     <td width="50%">
-      <img src="./documentation/diamond_dynasty_analyst_card_logo_1.png" width="45%" alt="Logo"/>
+      <img src="./docs/assets/diamond_dynasty_analyst_card_logo_1.png" width="45%" alt="Logo"/>
     </td>
   </tr>
 </table>
@@ -35,7 +35,7 @@
     </ul>
     </td>
     <td width="50%">
-      <img src="./documentation/diamond_dynasty_technical_diagram_4.png" width="100%" />
+      <img src="./docs/assets/diamond_dynasty_technical_diagram_4.png" width="100%" />
     </td>
   </tr>
 </table>
@@ -46,14 +46,16 @@
 - **Framework**: Google Agent Development Kit (ADK)
 - **Database**: PostgreSQL 18 (Lahman Baseball Database)
 - **Vector DB**: FAISS (for Schema RAG)
-- **Language**: Python 3.12+
+- **Language**: Python 3.11+
+
+> **Note**: This project recently underwent a reorganization to follow modern Python packaging standards. See [REORGANIZATION_PLAN.md](REORGANIZATION_PLAN.md) for details.
  
 ## Phase 1: Foundation Setup
 
 
 ### Prerequisites
 
-- Python 3.12 or higher
+- Python 3.11 or higher
 - PostgreSQL 18 with Lahman Database installed
 - MCP Toolbox for PostgreSQL (already configured)
 - Git (for version control)
@@ -69,7 +71,7 @@ cd agentic-project
 #### 2. Run Setup Script
 
 ```bash
-./scripts/setup_phase1.sh
+./scripts/setup/setup_phase1.sh
 ```
 
 This script will:
@@ -94,7 +96,7 @@ Required variables:
 
 #### 4. Update Configuration
 
-Edit `config/config.yaml` and update the database section:
+Edit `src/baseball_analyst/config/config.yaml` and update the database section:
 
 ```yaml
 database:
@@ -112,7 +114,7 @@ database:
 source venv/bin/activate
 
 # Run verification script
-python scripts/verify_database.py
+python scripts/verify/verify_database.py
 ```
 
 This will verify:
@@ -166,29 +168,39 @@ You can now proceed to Phase 2: Schema RAG Implementation
 ## Project Structure
 
 ```
-agentic-project/
-├── config/
-│   └── config.yaml              # All configuration parameters
-├── agents/                       # Agent implementations (Phase 4-5)
-│   └── __init__.py
-├── tools/                        # Custom tools (Phase 3)
-│   └── __init__.py
-├── schema_rag/                   # Schema RAG system (Phase 2)
-│   ├── __init__.py
-│   └── schema_data/
-├── utils/                        # Utility modules (Phase 6-7)
-│   └── __init__.py
-├── notebooks/                    # Jupyter notebooks (Phase 8)
-├── scripts/                      # Setup and utility scripts
-│   ├── setup_phase1.sh          # Phase 1 setup
-│   └── verify_database.py       # Database verification
-├── logs/                         # Log files (created automatically)
-├── venv/                         # Virtual environment (created by setup)
-├── .env                          # Environment variables (you create)
-├── .env.example                 # Environment template
-├── requirements.txt             # Python dependencies
-├── pyproject.toml               # Modern Python project configuration
-└── README.md                    # This file
+baseball-analyst/
+├── src/baseball_analyst/        # Main package (installable)
+│   ├── agents/                  # Agent implementations
+│   ├── tools/                   # Custom baseball metrics
+│   ├── schema_rag/              # Schema RAG system
+│   ├── context/                 # Context management
+│   ├── callbacks/               # Callbacks and plugins
+│   ├── config/                  # Configuration files
+│   └── utils/                   # Shared utilities
+├── tests/                       # Test suite (mirrors src)
+│   ├── test_agents/
+│   ├── test_tools/
+│   ├── test_schema_rag/
+│   ├── test_context/
+│   └── integration/
+├── scripts/                     # Operational scripts
+│   ├── setup/                   # Installation scripts
+│   ├── verify/                  # Verification scripts
+│   └── examples/                # Usage examples
+├── docs/                        # Documentation
+│   ├── guides/                  # Phase guides
+│   ├── development/             # Developer docs
+│   └── assets/                  # Images and diagrams
+├── notebooks/                   # Jupyter notebooks
+│   ├── exploration/
+│   └── analysis/
+├── archive/                     # Archived code
+├── logs/                        # Log files
+├── .env                         # Environment variables
+├── .env.example                # Environment template
+├── requirements.txt            # Python dependencies
+├── pyproject.toml              # Modern Python config
+└── README.md                   # This file
 ```
 
 ## Project Management
@@ -214,8 +226,8 @@ pip install -e .
 This allows you to import the modules from anywhere:
 
 ```python
-from agents.root_agent import GeneralManager
-from tools.custom_metrics import calculate_ops
+from baseball_analyst.agents.root_agent import create_root_agent
+from baseball_analyst.tools.custom_metrics import MetricsCalculator
 ```
 
 #### Alternative to requirements.txt
@@ -229,7 +241,7 @@ Both methods install the same dependencies.
 
 ## Configuration
 
-All system behavior is controlled through `config/config.yaml`:
+All system behavior is controlled through `src/baseball_analyst/config/config.yaml`:
 
 ### Key Configuration Sections
 
@@ -253,13 +265,13 @@ All system behavior is controlled through `config/config.yaml`:
 
 ### Python Version Issues
 
-If you see "Python 3.12+ is required":
+If you see "Python 3.11+ is required":
 ```bash
 # Check your Python version
 python3 --version
 
-# If you have multiple versions, specify 3.12+
-python3.12 -m venv venv
+# If you have multiple versions, specify 3.11+
+python3.11 -m venv venv
 ```
 
 ### Database Connection Fails
@@ -269,7 +281,7 @@ python3.12 -m venv venv
 sudo systemctl status postgresql
 ```
 
-2. Check credentials in `config/config.yaml`
+2. Check credentials in `src/baseball_analyst/config/config.yaml`
 
 3. Ensure your user has access to the baseball database:
 ```bash
@@ -308,8 +320,9 @@ After completing Phase 1:
 
 For issues or questions:
 1. Check this README's troubleshooting section
-2. Review the Design Document (Baseball_POC_Design_v1.docx)
-3. Verify your configuration in `config/config.yaml`
+2. Review the documentation in [docs/](docs/)
+3. See the reorganization plan: [REORGANIZATION_PLAN.md](REORGANIZATION_PLAN.md)
+4. Verify your configuration in `src/baseball_analyst/config/config.yaml`
 
 ## License
 

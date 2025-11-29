@@ -18,11 +18,11 @@ sys.path.insert(0, str(project_root))
 
 from google.adk.tools import FunctionTool
 
-from schema_rag.schema_vectorstore import SchemaQueryInterface
-from tools.mcp_tools import MCPDatabaseTools
-from tools.custom_metrics import OffensiveMetrics, PitchingMetrics, DefensiveMetrics
-from tools.era_definitions import EraDefinitions
-from tools.league_comparisons import LeagueAverages, EraAdjuster
+from baseball_analyst.schema_rag.schema_vectorstore import SchemaQueryInterface
+from baseball_analyst.tools.mcp_tools import MCPDatabaseTools
+from baseball_analyst.tools.custom_metrics import OffensiveMetrics, PitchingMetrics, DefensiveMetrics
+from baseball_analyst.tools.era_definitions import EraDefinitions
+from baseball_analyst.tools.league_comparisons import LeagueAverages, EraAdjuster
 
 
 # ============================================================================

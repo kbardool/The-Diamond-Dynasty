@@ -13,7 +13,7 @@ from pathlib import Path
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
-from context_management import create_runner, run_query
+from baseball_analyst.context import create_runner, run_query
 
 
 async def example_1_simple_query():

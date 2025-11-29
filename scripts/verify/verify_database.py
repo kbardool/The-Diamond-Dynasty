@@ -34,7 +34,7 @@ REQUIRED_TABLES = [
 
 def load_config() -> dict:
     """Load configuration from config.yaml"""
-    config_path = Path(__file__).parent.parent / 'config' / 'config.yaml'
+    config_path = Path(__file__).parent.parent.parent / 'src' / 'baseball_analyst' / 'config' / 'config.yaml'
     with open(config_path, 'r') as f:
         return yaml.safe_load(f)
 
@@ -153,7 +153,7 @@ def main():
         print(f"✓ {message}")
     else:
         print(f"✗ {message}")
-        print("\nPlease check your database credentials in config/config.yaml")
+        print("\nPlease check your database credentials in src/baseball_analyst/config/config.yaml")
         sys.exit(1)
     print()
     

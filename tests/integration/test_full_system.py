@@ -20,7 +20,7 @@ from pathlib import Path
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
-from context_management import create_runner, run_query, run_conversation
+from baseball_analyst.context import create_runner, run_query, run_conversation
 # Replace the `GOOGLE_CLOUD_PROJECT_ID` and `GOOGLE_CLOUD_LOCATION` values
 # with appropriate values for your project.
 os.environ["GOOGLE_CLOUD_PROJECT"]="agentic-project-479011"

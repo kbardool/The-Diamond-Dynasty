@@ -14,7 +14,7 @@ from google.adk.tools.preload_memory_tool import PreloadMemoryTool
 from google.adk.runners import Runner
 # from google.adk.plugins.logging_plugin import LoggingPlugin  # <---- 1. Import the Plugin
 from pprint import pprint
-from callbacks import LoggingPlugin  # Custom plugin location
+from baseball_analyst.callbacks import LoggingPlugin  # Custom plugin location
 
 
 # ============================================================================
@@ -107,7 +107,7 @@ def create_runner(app_name: str = "BaseballAnalyst",
     """
     # Import and instantiate root_agent if not provided
     if agent is None:
-        from agents_adk import root_agent
+        from baseball_analyst.agents import root_agent
         agent = root_agent
         print(f"Using default root_agent from agents_adk")
 

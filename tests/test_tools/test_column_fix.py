@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from tools import LeagueAverages
+from baseball_analyst.tools import LeagueAverages
 
 def test_league_slg_fix():
     """Test that league SLG calculation works with corrected column names"""

@@ -12,7 +12,7 @@ from pathlib import Path
 # Add parent directory to path for imports
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from schema_rag.schema_vectorstore import SchemaQueryInterface
+from baseball_analyst.schema_rag.schema_vectorstore import SchemaQueryInterface
 
 
 def test_schema_rag():

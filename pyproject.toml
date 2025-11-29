@@ -3,11 +3,11 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "baseball-agentic-analyst"
+name = "baseball-analyst"
 version = "1.0.0"
 description = "The Diamond Dynasty Analyst - A multi-agent AI system for baseball history analysis"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 license = {text = "Proprietary"}
 authors = [
     {name = "Your Name", email = "your.email@example.com"}
@@ -45,16 +45,19 @@ dev = [
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/yourusername/baseball-agentic-analyst"
-"Bug Tracker" = "https://github.com/yourusername/baseball-agentic-analyst/issues"
-"Documentation" = "https://github.com/yourusername/baseball-agentic-analyst/blob/main/README.md"
+"Homepage" = "https://github.com/yourusername/baseball-analyst"
+"Bug Tracker" = "https://github.com/yourusername/baseball-analyst/issues"
+"Documentation" = "https://github.com/yourusername/baseball-analyst/blob/main/docs/README.md"
 
 [tool.setuptools]
-package-dir = {"" = "."}
-packages = ["agents_adk", "tools", "schema_rag", "utils", "context_management", "callbacks"]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["baseball_analyst*"]
 
 [tool.setuptools.package-data]
-"*" = ["*.yaml", "*.json"]
+baseball_analyst = ["config/*.yaml", "schema_rag/schema_data/*.json"]
 
 [tool.black]
 line-length = 100
@@ -69,8 +72,10 @@ extend-exclude = '''
   | \.mypy_cache
   | \.tox
   | \.venv
+  | venv
   | build
   | dist
+  | archive
 )/
 '''
 
@@ -79,7 +84,8 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
-addopts = "-v --cov=. --cov-report=html --cov-report=term"
+addopts = "-v --cov=src/baseball_analyst --cov-report=html --cov-report=term"
+pythonpath = ["src"]
 
 [tool.mypy]
 python_version = "3.12"
@@ -94,3 +100,4 @@ warn_unused_ignores = true
 warn_no_return = true
 follow_imports = "normal"
 ignore_missing_imports = true
+mypy_path = "src"
