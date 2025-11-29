@@ -32,7 +32,7 @@ from google.adk.plugins.base_plugin import BasePlugin
 if TYPE_CHECKING:
   from google.adk.agents.invocation_context import InvocationContext
 
-SYS_INSTRUCTION_MAX_LENGTH = 200
+SYS_INSTRUCTION_MAX_LENGTH = 70
 ARGUMENTS_MAX_LENGTH = 1000
 CONTENT_MAX_LENGTH = 500
 datetime_now = datetime.datetime.now
@@ -137,7 +137,9 @@ class LoggingPlugin(BasePlugin):
             f" {invocation_context.agent.name if hasattr(invocation_context.agent, 'name') else 'Unknown'}"
         )
         return None
+    #-----------------------------------------
     ## Agent lifecycle callbacks
+    #-----------------------------------------
     async def before_agent_callback(
         self, *, agent: BaseAgent, callback_context: CallbackContext
     ) -> Optional[types.Content]:
@@ -156,6 +158,8 @@ class LoggingPlugin(BasePlugin):
         self._log(f"🤖 AGENT COMPLETED")
         self._log(f"   Agent Name: {callback_context.agent_name}")
         self._log(f"   Invocation ID: {callback_context.invocation_id}")
+        current_state = callback_context.state.to_dict()
+        self._log(f"   current_state: {current_state}" )   
         return None
 
     #---------------------------------------------------------
@@ -262,6 +266,9 @@ class LoggingPlugin(BasePlugin):
         # self._log(f"   Tool Name: {tool.name}")
         self._log(f"   Agent: {tool_context.agent_name}")
         self._log(f"   Function Call ID: {tool_context.function_call_id}")
+        self._log(f"   Event Actions:  {tool_context.actions}" ) 
+                #   f"   transfer_to_agent: {tool_context.actions.transfer_to_agent} " \
+                #   f"   end_invocation: {tool_context.actions.end_invocation} ")
         self._log(f"   Result: {self._format_args(result)}")
         return None
 

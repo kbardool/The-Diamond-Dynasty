@@ -15,6 +15,8 @@ from google.adk.runners import Runner
 # from google.adk.plugins.logging_plugin import LoggingPlugin  # <---- 1. Import the Plugin
 from pprint import pprint
 from callbacks import LoggingPlugin  # Custom plugin location
+
+
 # ============================================================================
 # SESSION SERVICE (Conversation Threads)
 # ============================================================================
@@ -180,21 +182,41 @@ async def run_query(runner: Runner,
         session_id=session.id,
         new_message=content
     ):
-        print(f"Running query for user '{user_id}' in session '{session_id}'..."),
-        print("="*100)
+        print(f"\nRunning query for user '{user_id}' in session '{session_id}'..."),
+        print("="*150)
         print(f"Event: ")
-        pprint(event.usage_metadata)
-        print("="*100)
+        print(f"{event}")
+        print("="*150, '\n')
               
         # if event.is_final_response() and event.content and event.content.parts:
-        if event.content and event.content.parts:
-            print("="*150)
-            print(f" Response:   Final:  {event.is_final_response()}")
-            print(f" Content: {event.content.parts[0].text}")
-            print("="*150)
-            if event.is_final_response() :
-                final_response = event.content.parts[0].text
+            # show_query_results(event)  # Show any function call results
+        if event.is_final_response() :
+            print("=*"*75)
+            print(f" Event Response:  is_final_response()  {event.is_final_response()}")
+            # print(f" Content: {event.content.parts[0].text}")
+            if event.content and event.content.parts[0]:
+                print(f" Content: {event.content.parts[0]}")
+                final_response = get_final_results(event)
+                print(f" Final Response: {final_response}")
+            print("=*"*75)
     return final_response
+
+
+def get_final_results(response):
+    # Check if the response contains a valid function call result from the code executor
+    final_response = "No valid response found."
+    if (response.content.parts) and (response.content.parts[0]) :
+        if  (response.content.parts[0].function_response) and (response.content.parts[0].function_response.response):
+            response_code = response.content.parts[0].function_response.response
+            if "result" in response_code and response_code["result"]:
+                final_response = response.content.parts[0].function_response.response['result']
+                print(f"\n\nGenerated Response :\n ", response_code["result"])
+        elif (response.content.parts[0].text):
+            final_response = response.content.parts[0].text 
+        else:
+            pass
+    return final_response
+            
 
 
 async def run_conversation(runner: Runner, queries: list,

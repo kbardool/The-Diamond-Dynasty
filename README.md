@@ -1,16 +1,44 @@
-# The Diamond Dynasty Analyst
+<table>
+  <tr>
+    <td width="50%">
+      <h1>The Diamond Dynasty Analyst</h1>
+      <h3>Baseball Agentic AI Proof of Concept</h3>
+      <p>
+      The Diamond Dynasty Analyst is a multi-agent AI system that orchestrates specialized baseball experts to answer complex historical queries by combining RAG-powered database understanding, grounded statistical retrieval, and era-aware contextual analysis across 150 years of Major League Baseball data.
+      </P>
+    </td>
+    <td width="50%">
+      <img src="./documentation/diamond_dynasty_analyst_card_logo_1.png" width="45%" alt="Logo"/>
+    </td>
+  </tr>
+</table>
 
-**Baseball Agentic AI Proof of Concept**
 
-A multi-agent AI system designed to answer complex baseball history questions using the Lahman Database (1871-2024).
 
 ## Overview
-
-The Diamond Dynasty Analyst uses a Hub-and-Spoke architecture with:
-- **Root Agent ("The General Manager")**: Orchestrates queries and synthesizes responses
-- **Scout Agent**: Analyzes batting and fielding statistics
-- **Ace Agent**: Analyzes pitching performance
-- **Historian Agent**: Provides era context and advanced analytics
+<table>
+  <tr>
+    <td width="50%">
+      <h3>Diamond Dynasty Analyst</h3>
+      <p>A multi-agent AI system that orchestrates specialized baseball experts to answer complex queries across 150 years of MLB history.</p>
+      <ul>
+        <li>RAG-Powered SQL Generation</li>
+        <li>Grounded Statistics</li>
+        <li>Era-Aware Analysis</li>
+      </ul>
+    </p>The Diamond Dynasty Analyst uses a Hub-and-Spoke architecture with:</p>
+    <ul>
+        <li> Root Agent ("The General Manager"): Orchestrates queries and synthesizes responses</li>
+        <li> Scout Agent: Analyzes batting and fielding statistics</li>
+        <li> Ace Agent: Analyzes pitching performance</li>
+        <li> Historian Agent: Provides era context and advanced analytics</li>
+    </ul>
+    </td>
+    <td width="50%">
+      <img src="./documentation/diamond_dynasty_technical_diagram_4.png" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ## Technology Stack
 
@@ -19,8 +47,9 @@ The Diamond Dynasty Analyst uses a Hub-and-Spoke architecture with:
 - **Database**: PostgreSQL 18 (Lahman Baseball Database)
 - **Vector DB**: FAISS (for Schema RAG)
 - **Language**: Python 3.12+
-
+ 
 ## Phase 1: Foundation Setup
+
 
 ### Prerequisites
 

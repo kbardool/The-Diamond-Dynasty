@@ -44,18 +44,27 @@ def schema_lookup(query: str) -> dict:
         - similar_queries: Example queries (top 2)
         - tips: SQL tips (top 3)
     """
+    print(f"\n\n schema_lookup - query: {query} \n\n")
     try:
-        schema_rag = SchemaQueryInterface()
+        schema_rag = SchemaQueryInterface() 
         
         # Get table info
         tables = schema_rag.get_table_info(query, top_k=3)
-        
+        print(f"schema_lookup - query: {query}")
+        print(f"schema_lookup - found {len(tables)} relevant tables")
+        for table in tables:
+            print(f" - {table}")
         # Get similar queries
         similar = schema_rag.find_similar_queries(query, top_k=2)
-        
+        print(f"schema_lookup - found {len(similar)} similar queries")
+        for sq in similar:
+            print(f" - {sq}")   
+            
         # Get SQL tips
-        tips = schema_rag.get_tips(query, top_k=3)
-        
+        tips = schema_rag.get_tips(query)
+        print(f"schema_lookup - found {len(tips)} SQL tips")
+        for tip in tips:
+            print(f" - {tip}")
         return {
             "status": "success",
             "tables": tables,

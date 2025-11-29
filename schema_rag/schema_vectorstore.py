@@ -34,9 +34,8 @@ class SchemaVectorStore:
             embedding_model: Name of the sentence-transformer model
         """
         self.embedding_model_name = embedding_model
-        print(f"Loading embedding model: {embedding_model}")
         self.model = SentenceTransformer(embedding_model)
-        print("✓ Embedding model loaded")
+        print(f"✓ Embedding model {embedding_model} loaded")
         # print("Model card data:", end=" ")
         # print(self.model.model_card_data)  # Trigger model loading
         self.index = None
@@ -141,7 +140,6 @@ class SchemaVectorStore:
         Args:
             directory: Directory containing saved files
         """
-        print(f"SchemaVectorStore.load() - Loading vector store from: {directory}")
         # Load FAISS index
         index_path = directory / 'faiss_index.bin'
         if not index_path.exists():
@@ -151,7 +149,7 @@ class SchemaVectorStore:
         print(f"✓ FAISS index loaded: {self.index.ntotal} vectors")
         
         # Load documents and metadata
-        print
+        
         data_path = directory / 'documents.pkl'
         with open(data_path, 'rb') as f:
             data = pickle.load(f)
@@ -161,9 +159,7 @@ class SchemaVectorStore:
             self.dimension = data['dimension']
         
         # Verify model matches
-        print("SchemaVectorStore.load() - Verifying embedding model name...")
-        # print(f"model.model_card_data.model_name: {self.model.model_card_data.model_name}")
-        # print(f"model.model_card_data.model_id: {self.model.model_card_data.model_id}")
+        # print("SchemaVectorStore.load() - Verifying embedding model name...")
         # if self.embedding_model_name != self.model.model_card_data.model_name:
         #     print(f"Warning: Loaded model ({self.embedding_model_name}) differs from current model ({self.model.model_card_data.model_name})")
         
@@ -240,22 +236,22 @@ class SchemaQueryInterface:
             vector_store_path: Path to the FAISS index directory
             embedding_model: Name of the sentence-transformer model
         """
+
+
+        # Initialize and load vector store
         if vector_store_path is None:
                 project_root = Path(__file__).parent.parent
                 vector_store_path = project_root / 'schema_rag' / 'schema_data' / 'faiss_index'
-        print(f"Initializing SchemaQueryInterface.vector_store - embedding model: {embedding_model}")
+        # print(f"Initializing SchemaQueryInterface.vector_store - embedding model: {embedding_model}")
         self.vector_store = SchemaVectorStore(embedding_model)
-        print(f"Loading vector store from : {vector_store_path}")
         try:
             self.vector_store.load(vector_store_path)
             print("✓ Vector store loaded successfully")
         except Exception as e:
             print(f"✗ Failed to load vector store: {e}")
             raise e
-        
-            
+              
         # Load sample queries for reference
-        print("Loading sample queries for reference...")
         sample_queries_path = vector_store_path.parent / 'sample_queries.json'
         if sample_queries_path.exists():
             with open(sample_queries_path, 'r') as f:

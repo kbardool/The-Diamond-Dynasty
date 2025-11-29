@@ -11,6 +11,8 @@ ENV/
 *.egg-info/
 dist/
 build/
+temp_*.ipynb
+#TODO_*.txt
 
 # Virtual Environment
 venv/
@@ -36,6 +38,9 @@ logs/
 
 # Vector Store
 schema_rag/schema_data/faiss_index/
+
+# Archived Files
+archive/
 
 # Jupyter Notebook
 .ipynb_checkpoints/

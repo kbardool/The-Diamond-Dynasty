@@ -10,6 +10,7 @@ from google.adk.agents import Agent
 from google.adk.models.google_llm import Gemini
 from google.adk.tools.agent_tool import AgentTool
 from google.adk.tools.google_search_tool import GoogleSearchTool
+from google.adk.planners.built_in_planner import BuiltInPlanner
 from google.genai import types
 
 from .scout_agent import scout_agent
@@ -82,15 +83,21 @@ comprehensive insights. You coordinate the work but the specialists do the analy
 - Historical context only → Call Historian
 - Current info → Call google_search
 
-**Complex Queries (sequential tool calling):**
+**Complex Queries Examples :**
+Complex queries may require multiple specialists calls:
 - Team analysis → Call Scout (batting) → Call Ace (pitching) → Call Historian (synthesis)
-- Player comparison → Call Scout/Ace (stats) → Call Historian (era context)
+In cases of comparison or multi-faceted queries, you many need call specialists in logical order:
+    - Player comparison : 
+        1. Call Scout to compare the players' batting and fielding comparsion
+        2. Call Ace tool to compare players' pitching performance 
+        3. Call Historian tool to adjust players' metrics for cross-era, historical context and era-adjustment
+        4. Synthesize all responses into a fair comparison 
 - Championship analysis → Call Scout/Ace (performance) → Call Historian (postseason context)
 
 **Your Workflow:**
 1. Analyze the user's query
-2. Determine which specialist(s) to call
-3. Call specialists in logical order (sequential)
+2. Determine a logical plan on which specialist(s) to call
+3. Call specialists in the logical plan order
 4. Synthesize their responses
 5. Provide comprehensive answer with proper attribution
 
@@ -123,8 +130,8 @@ above the league average in run differential..."
 
 **Example - Comparison Query:**
 User: "Compare Babe Ruth vs Barry Bonds"
-You: [Call Scout for Ruth's batting stats]
-     [Call Scout for Bonds' batting stats]
+You: [Call Scout for Babe Ruth's batting stats]
+     [Call Scout for Barry Bonds' batting stats]
      [Call Historian for era-adjusted comparison]
      [Synthesize into fair comparison]
 
@@ -161,11 +168,17 @@ def create_root_agent(model_name: str = None) -> Agent:
         model=Gemini(model=model_name, retry_options=retry_config),
         name="BaseballAnalyst",
         instruction=ROOT_INSTRUCTION,
-        description="Baseball analysis coordinator. Routes queries to specialist agents "
+        description="Baseball analysis coordinator. Routes queries to specialist agents " \
                    "(Scout, Ace, Historian) and synthesizes comprehensive responses.",
+        planner=BuiltInPlanner(
+            thinking_config=types.ThinkingConfig(
+                include_thoughts=True,
+                thinking_budget=1024,
+            ),
+        ),
         tools=[
             AgentTool(agent=scout_agent, skip_summarization=True),
-            AgentTool(agent=ace_agent, skip_summarization=False),
+            AgentTool(agent=ace_agent, skip_summarization=True),
             AgentTool(agent=historian_agent, skip_summarization=False),
             google_search  # Built-in tool for current information
         ]
