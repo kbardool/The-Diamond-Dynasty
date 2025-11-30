@@ -7,13 +7,14 @@ Components:
 - MemoryService: Long-term knowledge storage
 - Automatic memory saving callbacks
 """
-
+from google.adk.apps import App, ResumabilityConfig
 from google.adk.sessions import InMemorySessionService
 from google.adk.memory import InMemoryMemoryService
 from google.adk.tools.preload_memory_tool import PreloadMemoryTool
 from google.adk.runners import Runner
 # from google.adk.plugins.logging_plugin import LoggingPlugin  # <---- 1. Import the Plugin
 from pprint import pprint
+from baseball_analyst.agents import create_root_agent
 from baseball_analyst.callbacks import LoggingPlugin  # Custom plugin location
 
 
@@ -78,6 +79,10 @@ async def auto_save_to_memory(callback_context):
     Args:
         callback_context: ADK callback context (provided automatically)
     """
+    print("✅ auto_save_to_memor()")
+    print(f"callback_context: \n {callback_context}")
+    print()
+
     try:
         await callback_context._invocation_context.memory_service.add_session_to_memory(
             callback_context._invocation_context.session
@@ -107,28 +112,37 @@ def create_runner(app_name: str = "BaseballAnalyst",
     """
     # Import and instantiate root_agent if not provided
     if agent is None:
-        from baseball_analyst.agents import root_agent
-        agent = root_agent
+        root_agent = create_root_agent()
         print(f"Using default root_agent from agents_adk")
-
+        print("✅ ROOT AGENT created!")
+        
+    # Wrap the agent in a resumable app - THIS IS THE KEY FOR LONG-RUNNING OPERATIONS!
+    app = App(
+        name=app_name,
+        root_agent=root_agent,
+        resumability_config=ResumabilityConfig(is_resumable=True),
+        plugins=[LoggingPlugin('baseball')] # <---- 2. Add the Plugin here
+    )
+    print("✅ Resumable APP created!")
+    
     # Create services
-    print(f"Creating Runner for app '{app_name}'...agent: {agent.name}")
+    print(f"Creating Runner for app '{app_name}'...agent: {root_agent.name}")
     session_service = create_session_service()
     memory_service = create_memory_service() if enable_memory else None
 
     # Optionally attach auto-save callback
-    if enable_auto_save and enable_memory and hasattr(agent, 'after_agent_callback'):
-        if agent.after_agent_callback is None:
-            agent.after_agent_callback = auto_save_to_memory
+    if enable_auto_save and enable_memory and hasattr(root_agent, 'after_agent_callback'):
+        print("root_agent callback")
+        if root_agent.after_agent_callback is None:
+            print("root_agent callback - SET TO AUTO_save_to_memory")
+            root_agent.after_agent_callback = auto_save_to_memory
 
     # Create runner
     runner = Runner(
+        app=app,
         agent=agent,
-        app_name=app_name,
         session_service=session_service,
-        memory_service=memory_service,
-        plugins=[LoggingPlugin('baseball')]  # <---- 2. Add the Plugin here
-
+        memory_service=memory_service
     )
     print(f"Runner created. Memory enabled: {enable_memory}, Auto-save: {enable_auto_save}")
     return runner
@@ -193,12 +207,12 @@ async def run_query(runner: Runner,
             # show_query_results(event)  # Show any function call results
         if event.is_final_response() :
             print("=*"*75)
-            print(f" Event Response:  is_final_response()  {event.is_final_response()}")
+            print(f" Event: Response:  is_final_response()  {event.is_final_response()}")
             # print(f" Content: {event.content.parts[0].text}")
-            if event.content and event.content.parts[0]:
-                print(f" Content: {event.content.parts[0]}")
+            if event.content and event.content.parts[-1]:
+                print(f" Content: {event.content.parts[-1]}")
                 final_response = get_final_results(event)
-                print(f" Final Response: {final_response}")
+                print(f"\n\n Final Response: {final_response}")
             print("=*"*75)
     return final_response
 

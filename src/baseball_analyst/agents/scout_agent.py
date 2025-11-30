@@ -7,7 +7,10 @@ Allowed Tables:
 """
 
 import yaml
+from typing import Any, Dict, Optional
 from pathlib import Path
+from google.adk.tools.base_tool import BaseTool
+from google.adk.tools.tool_context import ToolContext
 from google.adk.agents import Agent
 from google.adk.models.google_llm import Gemini
 from google.genai import types
@@ -95,8 +98,9 @@ SCOUT_INSTRUCTION = """You are the Scout, a specialized baseball analyst focusin
 His OPS of 1.258 was extraordinary, far exceeding the league average. His offensive dominance 
 revolutionized the game during the Live Ball Era."
 
-Remember: You ONLY handle batting and fielding queries. For pitching questions, defer to the Ace.
-For era context and cross-era comparisons, work with the Historian.
+VERY IMPORTANT NOTES:
+1. You are acting as a specialist, called by the general manager to ONLY answer batting and fielding related inquiries
+2. You will return your analysis back to the general manager.
 """
 
 

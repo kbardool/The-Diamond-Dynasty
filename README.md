@@ -330,5 +330,5 @@ This is a proof-of-concept project for demonstration purposes.
 
 ---
 
-**The Diamond Dynasty Analyst** - Version 4.4.0
+**The Diamond Dynasty Analyst** - Version 4.5.0
 *Bringing Baseball History to Life with AI*

@@ -105,13 +105,16 @@ class LoggingPlugin(BasePlugin):
         )
         return None
 
-    async def on_event_callback(
-        self, *, invocation_context: InvocationContext, event: Event
+    async def on_event_callback(self,
+                                *, 
+                                invocation_context: InvocationContext, 
+                                event: Event
     ) -> Optional[Event]:
         """Log events yielded from the runner."""
         print(f"   ")
         self._log(f"📢 EVENT YIELDED")
         self._log(f"   Event ID: {event.id}")
+        self._log(f"   Invocation ID: {invocation_context.invocation_id}")        
         self._log(f"   Author: {event.author}")
         self._log(f"   Content: {self._format_content(event.content)}")
         self._log(f"   Final Response: {event.is_final_response()}")
@@ -119,24 +122,38 @@ class LoggingPlugin(BasePlugin):
         if event.get_function_calls():
             func_calls = [fc.name for fc in event.get_function_calls()]
             self._log(f"   Function Calls: {func_calls}")
-
+        else:
+            self._log(f"   Function Calls: {event.get_function_calls()}")
+            
         if event.get_function_responses():
             func_responses = [fr.name for fr in event.get_function_responses()]
             self._log(f"   Function Responses: {func_responses}")
+        else:
+            self._log(f"   Function Responses: {event.get_function_responses()}")
 
+        self._log(f"   Partial: {event.partial}")
+        self._log(f"   Trailing Code Execution Result: {event.has_trailing_code_execution_result()}")
+        self._log(f"   Skip Summarizations: {event.actions.skip_summarization}")
         if event.long_running_tool_ids:
             self._log(f"   Long Running Tools: {list(event.long_running_tool_ids)}")
-
+        else:
+            self._log(f"   Long Running Tools: {event.long_running_tool_ids}")
+        # if (event.author == 'Scout'):
+        #     print("VVV ON_EVENT_CALLBACK event_context "+"#"*150)
+        #     print(f"Scout after tool event call back")
+        #     print(event)
+        #     print("^^^ ON_EVENT_CALLBACK event_context "+"#"*150)
         return None
 
     async def after_run_callback(
         self, *, invocation_context: InvocationContext
     ) -> Optional[None]:
         """Log invocation completion."""
+        print()
         self._log(f"✅ INVOCATION COMPLETED")
         self._log(f"   Invocation ID: {invocation_context.invocation_id}")
         self._log(
-            "   Final Agent:"
+            "   Agent:"
             f" {invocation_context.agent.name if hasattr(invocation_context.agent, 'name') else 'Unknown'}"
         )
         return None
@@ -148,7 +165,7 @@ class LoggingPlugin(BasePlugin):
     ) -> Optional[types.Content]:
         """Log agent execution start."""
         print(f"   ")
-        self._log(f"   🤖 AGENT STARTING")
+        self._log(f"🤖 AGENT STARTING")
         self._log(f"   Agent Name: {callback_context.agent_name}")
         self._log(f"   Invocation ID: {callback_context.invocation_id}")
         if callback_context._invocation_context.branch:
@@ -159,11 +176,18 @@ class LoggingPlugin(BasePlugin):
         self, *, agent: BaseAgent, callback_context: CallbackContext
     ) -> Optional[types.Content]:
         """Log agent execution completion."""
+        print(f"   ")
         self._log(f"🤖 AGENT COMPLETED")
         self._log(f"   Agent Name: {callback_context.agent_name}")
         self._log(f"   Invocation ID: {callback_context.invocation_id}")
         current_state = callback_context.state.to_dict()
-        self._log(f"   current_state: {current_state}" )   
+        self._log(f"   current_state: {current_state}" ) 
+        # if (callback_context.agent_name == "Scout"):
+        #     print("VVV AFTER_AGENT_CALLBACK Callback Context "+"#"*150)
+        #     print(callback_context._state)  
+        #     print()
+        #     print(callback_context._invocation_context)
+        #     print("^^^ AFTER_AGENT_CALLBACK Callback Context "+"#"*150)
         return None
 
     #---------------------------------------------------------
@@ -245,6 +269,7 @@ class LoggingPlugin(BasePlugin):
                 print("="*150)
                 parts = []
                 for part_id,part in enumerate(content.parts,1):
+                    print('\n')
                     if part.text:
                         print(f"[Part # {part_id} | Text:]")  
                         print(part.text.strip())
@@ -264,10 +289,10 @@ class LoggingPlugin(BasePlugin):
                     else:
                         print(f"[Part # {part_id} | [Other Part]")
                         parts.append("[Other Part]")
-                    print("-"*150)
-            result=" \n ".join(parts)
+                print("\n")
+            print("="*150+'\n') 
+            # result=" \n ".join(parts)
             # print("LLM Response Content:", result)
-            # print("#"*150+'\n') 
         return result    
 
     def display_llm_response(self, llm_response: LlmResponse) -> str:   
@@ -287,6 +312,7 @@ class LoggingPlugin(BasePlugin):
                 parts = []
                 if content[0] == 'parts':
                     for part in content[1]:
+                        print('\n')
                         if part.text:
                             print(f"[Text:]")  
                             print(part.text.strip())
@@ -306,9 +332,10 @@ class LoggingPlugin(BasePlugin):
                             print("[Other Part]")
                             print(part)
             #             parts.append("[Other Part]")
-                    print("-"*150, '\n')
+                else:
+                    print(f"[other content]: {content[0]}")
             # result=" \n ".join(parts)
-            print("#"*150+'\n') 
+            # print("#"*150+'\n') 
         return result       
         
 
@@ -356,14 +383,19 @@ class LoggingPlugin(BasePlugin):
     ) -> Optional[dict]:
         """Log tool execution completion."""
         print(f"   ")
-        self._log(f"🔧 TOOL COMPLETED -  {tool.name} ")
-        # self._log(f"   Tool Name: {tool.name}")
+        self._log(f"🔧 CALLED TOOL {tool.name} COMPLETED ")
         self._log(f"   Agent: {tool_context.agent_name}")
         self._log(f"   Function Call ID: {tool_context.function_call_id}")
         self._log(f"   Event Actions:  {tool_context.actions}" ) 
-                #   f"   transfer_to_agent: {tool_context.actions.transfer_to_agent} " \
-                #   f"   end_invocation: {tool_context.actions.end_invocation} ")
         self._log(f"   Result: {self._format_args(result)}")
+        # if (tool.name == 'Scout'):
+        #     print(f"Scout after tool call back")
+        #     self._log(f"   transfer_to_agent: {tool_context.actions.transfer_to_agent} ")
+        #     print("VVV Scout AFTER_TOOL_CALLBACK tool_context "+"#"*150)
+        #     print(tool_context)
+        #     print("^^^ Scout AFTER_TOOL_CALLBACK tool_context "+"#"*150)
+            # # tool_context.actions.escalate = True
+            # # return "Transferring to the parent  agent..."            
         return None
 
     async def on_tool_error_callback(

@@ -14,13 +14,14 @@ Tests:
 import asyncio
 import os   
 import sys
+print(sys.path)
 from pathlib import Path
+from baseball_analyst.context import create_runner, run_query, run_conversation
 
 # Add project root to path
 project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
-from baseball_analyst.context import create_runner, run_query, run_conversation
 # Replace the `GOOGLE_CLOUD_PROJECT_ID` and `GOOGLE_CLOUD_LOCATION` values
 # with appropriate values for your project.
 os.environ["GOOGLE_CLOUD_PROJECT"]="agentic-project-479011"
@@ -274,7 +275,7 @@ if __name__ == "__main__":
     parser.add_argument("--chat", action='store_true', help="Run interactive chat mode")
     
     args = parser.parse_args()
-    
+    print(os.path)
     if args.quick:
         asyncio.run(run_quick_test())
     elif args.test:
