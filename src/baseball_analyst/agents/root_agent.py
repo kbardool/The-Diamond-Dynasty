@@ -4,8 +4,6 @@ Coordinates specialist agents (Scout, Ace, Historian) to answer baseball queries
 
 Uses Agent-as-Tool pattern where specialists are called as tools by the root agent.
 """
-import yaml
-from pathlib import Path
 from google.adk.agents import Agent
 from google.adk.models.google_llm import Gemini
 from google.adk.tools.agent_tool import AgentTool
@@ -13,6 +11,7 @@ from google.adk.tools.google_search_tool import GoogleSearchTool
 from google.adk.planners.built_in_planner import BuiltInPlanner
 from google.genai import types
 
+from baseball_analyst.utils import load_config
 from .scout_agent import scout_agent
 from .ace_agent import ace_agent
 from .historian_agent import historian_agent
@@ -30,17 +29,10 @@ retry_config = types.HttpRetryOptions(
 )
 
 
-def _load_config() -> dict:
-    """Load configuration from config.yaml"""
-    config_path = Path(__file__).parent.parent / 'config' / 'config.yaml'
-    with open(config_path, 'r') as f:
-        return yaml.safe_load(f)
-
-
 def _get_default_model() -> str:
     """Get default model from config, fallback to hardcoded value if not found"""
     try:
-        config = _load_config()
+        config = load_config()
         return config['agents']['root_agent']['default_model']
     except (FileNotFoundError, KeyError, TypeError):
         # Fallback to hardcoded default if config not found or malformed

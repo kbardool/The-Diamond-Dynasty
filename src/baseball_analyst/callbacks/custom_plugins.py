@@ -269,7 +269,6 @@ class LoggingPlugin(BasePlugin):
                 print("="*150)
                 parts = []
                 for part_id,part in enumerate(content.parts,1):
-                    print('\n')
                     if part.text:
                         print(f"[Part # {part_id} | Text:]")  
                         print(part.text.strip())
@@ -289,7 +288,7 @@ class LoggingPlugin(BasePlugin):
                     else:
                         print(f"[Part # {part_id} | [Other Part]")
                         parts.append("[Other Part]")
-                print("\n")
+                # print("\n")
             print("="*150+'\n') 
             # result=" \n ".join(parts)
             # print("LLM Response Content:", result)
@@ -298,9 +297,9 @@ class LoggingPlugin(BasePlugin):
     def display_llm_response(self, llm_response: LlmResponse) -> str:   
         """Helper method to format LLM response content for display."""
         result = "None"
-        print("\n"+"#"*150)
-        print(llm_response)
-        print("#"*150)
+        # print("\n"+"#"*150)
+        # print(llm_response)
+        # print("#"*150)
         if not llm_response.content:
             return result
         else:
@@ -308,28 +307,27 @@ class LoggingPlugin(BasePlugin):
                 print("\n"+"="*150)
                 print(f"LLM Response - Content # {content_id} ")    
                 # print(content)
-                print("="*150+"\n")
+                print("="*150)
                 parts = []
                 if content[0] == 'parts':
                     for part in content[1]:
-                        print('\n')
                         if part.text:
-                            print(f"[Text:]")  
+                            print(f"Part: [Text]")  
                             print(part.text.strip())
                             parts.append(part.text.strip())
                         elif part.function_call:
-                            print(f"[Function Call: {part.function_call.name}]")
+                            print(f"Part: [Function Call]: {part.function_call.name}")
                             print(f"Function Call args: {part.function_call.args}")
             #             parts.append(f"[Function Call: {part.function_call.name}]")
                         elif part.function_response:
-                            print(f"[Function Response: {part.function_response.name}]")
+                            print(f"Part: [Function Response]: {part.function_response.name}]")
                             print(f"Function Response content: {part.function_response.response}")
             #             parts.append(f"[Function Response: {part.function_response.name}]")
                         elif part.code_execution_result:
-                            print("[Code Execution Result]")
+                            print("Part: [Code Execution Result]")
             #             parts.append("[Code Execution Result]")
                         else:
-                            print("[Other Part]")
+                            print("Part: [Other]:")
                             print(part)
             #             parts.append("[Other Part]")
                 else:

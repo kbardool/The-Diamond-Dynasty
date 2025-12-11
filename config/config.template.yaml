@@ -1,5 +1,7 @@
-# Baseball POC - Configuration File
+# Baseball POC - Configuration File Template
 # The Diamond Dynasty Analyst - Version 1.0
+#
+# Copy this file to config.yaml and update with your actual values
 
 # ============================================
 # LLM Configuration
@@ -16,9 +18,9 @@ database:
   host: "localhost"
   port: 5432
   dbname: "baseball"
-  user: "agent_user"      # Replace with your PostgreSQL username
-  password: "@gent_pa55w0rd$"  # Replace with your PostgreSQL password
-  
+  user: "your_username"      # Replace with your PostgreSQL username
+  password: "your_password"  # Replace with your PostgreSQL password
+
 # ============================================
 # Agent Configuration
 # ============================================
@@ -47,7 +49,7 @@ agents:
       - "salaries"
       - "awardsplayers"
       - "allstarfull"
-  
+
   ace_agent:
     name: "Ace"
     role: "pitching_specialist"
@@ -57,7 +59,7 @@ agents:
       - "pitchingpost"
       - "salaries"
       - "awardsplayers"
-  
+
   historian_agent:
     name: "Historian"
     role: "context_analytics_specialist"
@@ -80,7 +82,7 @@ context_management:
   compaction_triggers:
     max_tokens_threshold: 10000
     max_rows_threshold: 200
-  
+
   # Aggregation settings
   aggregation:
     top_n_performers: 10
@@ -94,7 +96,7 @@ context_management:
 memory:
   # Number of conversation turns to remember
   conversation_turns: 3
-  
+
   # Session timeout (in minutes, null means until script/notebook closes)
   session_timeout: null
 
@@ -104,13 +106,13 @@ memory:
 logging:
   # Log level: DEBUG, INFO, ERROR
   log_level: "INFO"
-  
+
   # Log file path
   log_file: "logs/baseball_poc.log"
-  
+
   # Console output
   console_output: true
-  
+
   # What to log
   log_components:
     agent_decisions: true
@@ -126,13 +128,13 @@ logging:
 schema_rag:
   # FAISS vector store settings
   vector_store_path: "schema_rag/schema_data/faiss_index"
-  
+
   # Embedding model
   embedding_model: "all-MiniLM-L6-v2"
-  
+
   # Number of schema documents to retrieve
   top_k_results: 3
-  
+
   # Schema data paths
   schema_metadata_path: "schema_rag/schema_data/schema_docs.json"
   sample_queries_path: "schema_rag/schema_data/sample_queries.json"
@@ -151,13 +153,13 @@ mcp:
 error_handling:
   # SQL errors
   sql_error_action: "log_and_clarify"
-  
+
   # Empty result sets
   empty_result_message: "I have failed to find data that would answer your question"
-  
+
   # Agent failures
   agent_failure_action: "abort_and_report"
-  
+
   # Ambiguous queries
   ambiguous_query_action: "ask_clarification"
 
@@ -167,7 +169,7 @@ error_handling:
 custom_tools:
   # Use hybrid approach: pre-built tools + code execution
   strategy: "hybrid"
-  
+
   # Era definitions (for Historian agent)
   baseball_eras:
     deadball: [1900, 1919]
@@ -184,7 +186,7 @@ custom_tools:
 performance:
   # Enable parallel execution when possible
   enable_parallel_execution: true
-  
+
   # Maximum concurrent sub-agents
   max_concurrent_agents: 3
 
@@ -194,9 +196,9 @@ performance:
 output:
   # Include comparison tables in responses
   include_tables: true
-  
+
   # Response format
   format: "narrative_with_structured_elements"
-  
+
   # Citation style
   cite_sources: true

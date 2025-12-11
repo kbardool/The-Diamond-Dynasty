@@ -28,6 +28,11 @@ venv/
 # Environment Variables
 .env
 
+# Configuration (keep templates, exclude actual configs with credentials)
+config/config.yaml
+config/*.local.yaml
+config/.env
+
 # Logs
 logs/
 *.log
@@ -59,3 +64,5 @@ htmlcov/
 *.tmp
 *.temp
 .cache/
+tmp_*.py
+tmp_*.md

@@ -8,8 +8,8 @@ Essential for the Historian agent to provide context and fair player comparisons
 
 import psycopg2
 from typing import Dict, List, Optional, Tuple
-from pathlib import Path
-import yaml
+
+from baseball_analyst.utils import load_config
 
 
 class LeagueAverages:
@@ -23,16 +23,14 @@ class LeagueAverages:
     def __init__(self, db_config: Optional[Dict] = None):
         """
         Initialize league averages calculator.
-        
+
         Args:
             db_config: Database configuration dictionary. If None, loads from config.yaml
         """
         if db_config is None:
-            config_path = Path(__file__).parent.parent / 'config' / 'config.yaml'
-            with open(config_path, 'r') as f:
-                config = yaml.safe_load(f)
-                db_config = config['database']
-        
+            config = load_config()
+            db_config = config['database']
+
         self.db_config = db_config
     
     def _get_connection(self):

@@ -9,8 +9,8 @@ Provides a clean interface for agents to execute SQL queries and retrieve result
 import psycopg2
 import pandas as pd
 from typing import Dict, List, Optional, Tuple, Any, Union
-from pathlib import Path
-import yaml
+
+from baseball_analyst.utils import load_config
 
 
 class MCPDatabaseTools:
@@ -24,16 +24,14 @@ class MCPDatabaseTools:
     def __init__(self, db_config: Optional[Dict] = None):
         """
         Initialize MCP database tools.
-        
+
         Args:
             db_config: Database configuration dictionary. If None, loads from config.yaml
         """
         if db_config is None:
-            config_path = Path(__file__).parent.parent / 'config' / 'config.yaml'
-            with open(config_path, 'r') as f:
-                config = yaml.safe_load(f)
-                db_config = config['database']
-        
+            config = load_config()
+            db_config = config['database']
+
         self.db_config = db_config
         self.allowed_tables = self._get_allowed_tables()
     

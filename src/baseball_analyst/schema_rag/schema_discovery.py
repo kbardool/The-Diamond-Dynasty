@@ -12,11 +12,12 @@ This script discovers and documents the schema of the 11 required Lahman Databas
 
 import sys
 import json
-import yaml
 import psycopg2
 from pathlib import Path
 from typing import Dict, List, Any
 from datetime import datetime
+
+from baseball_analyst.utils import load_config
 
 
 # Required tables for the POC
@@ -33,13 +34,6 @@ REQUIRED_TABLES = [
     'battingpost',
     'pitchingpost'
 ]
-
-
-def load_config() -> dict:
-    """Load configuration from config.yaml"""
-    config_path = Path(__file__).parent.parent / 'config' / 'config.yaml'
-    with open(config_path, 'r') as f:
-        return yaml.safe_load(f)
 
 
 def get_table_columns(cursor, table_name: str) -> List[Dict[str, Any]]:

@@ -6,15 +6,14 @@ Allowed Tables:
 - people, batting, battingpost, fielding, salaries, awardsplayers, allstarfull
 """
 
-import yaml
 from typing import Any, Dict, Optional
-from pathlib import Path
 from google.adk.tools.base_tool import BaseTool
 from google.adk.tools.tool_context import ToolContext
 from google.adk.agents import Agent
 from google.adk.models.google_llm import Gemini
 from google.genai import types
 
+from baseball_analyst.utils import load_config
 from .adk_tools import SCOUT_TOOLS
 
 
@@ -27,17 +26,10 @@ retry_config = types.HttpRetryOptions(
 )
 
 
-def _load_config() -> dict:
-    """Load configuration from config.yaml"""
-    config_path = Path(__file__).parent.parent / 'config' / 'config.yaml'
-    with open(config_path, 'r') as f:
-        return yaml.safe_load(f)
-
-
 def _get_default_model() -> str:
     """Get default model from config, fallback to hardcoded value if not found"""
     try:
-        config = _load_config()
+        config = load_config()
         return config['agents']['sub_agent_default_model']
     except (FileNotFoundError, KeyError, TypeError):
         # Fallback to hardcoded default if config not found or malformed

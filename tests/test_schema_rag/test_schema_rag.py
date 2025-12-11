@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 # Add parent directory to path for imports
+
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from baseball_analyst.schema_rag.schema_vectorstore import SchemaQueryInterface
@@ -24,9 +25,10 @@ def test_schema_rag():
     print()
     
     # Initialize interface
-    project_root = Path(__file__).parent.parent
+    project_root = Path(__file__).parent.parent.parent
     vector_store_path = project_root / 'schema_rag' / 'schema_data' / 'faiss_index'
     
+    print(f"Project root: {project_root}")
     print(f"Loading vector store from: {vector_store_path}")
     
     try:

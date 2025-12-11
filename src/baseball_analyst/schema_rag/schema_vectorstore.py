@@ -165,6 +165,7 @@ class SchemaVectorStore:
         
         print(f"✓ Index loaded: {self.index.ntotal} vectors, dimension {self.dimension}")
     
+    
     def add_sample_queries(self, sample_queries_path: Path):
         """
         Add sample queries to the vector store as additional documents.
